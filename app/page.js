@@ -7,6 +7,13 @@ import TreatmentCarousel from '@/components/TreatmentCarousel';
 export default function Home() {
   const { openBooking } = useBooking();
 
+  const scrollToTherapies = () => {
+    const section = document.getElementById('therapies-section');
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <>
       {/* Welcome / Hero Banner */}
@@ -39,18 +46,18 @@ export default function Home() {
           >
             Book Appointment
           </button>
-          <Link 
-            href="/research"
+          <button 
             className="btn-more" 
-            style={{ padding: '12px 30px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center' }}
+            onClick={scrollToTherapies}
+            style={{ padding: '12px 30px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
           >
-            Explore Research
-          </Link>
+            Explore Now ➜
+          </button>
         </div>
       </section>
 
       {/* Treatment Cards Carousel */}
-      <section style={{ margin: '40px 0' }}>
+      <section id="therapies-section" style={{ margin: '40px 0' }}>
         <div style={{ textAlign: 'center', marginBottom: '10px' }}>
           <h2 style={{ fontSize: '2rem', color: 'var(--color-text-light)' }}>Specialized Therapies</h2>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>

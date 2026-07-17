@@ -631,6 +631,21 @@ h1, h2, h3, h4 {
     gap: 16px; /* Tighter gap on touch screens */
     padding: 24px calc(50% - 41vw); /* Centers first/last card on mobile viewport width */
   }
+  
+  /* Mobile 3D Coverflow Optimizations: Reduce depth and Y rotation angles to prevent overlap */
+  .entry.slide-left .treatment-card {
+    transform: scale(0.88) translateZ(-40px) rotateY(6deg) !important;
+    opacity: 0.65 !important;
+  }
+  .entry.slide-right .treatment-card {
+    transform: scale(0.88) translateZ(-40px) rotateY(-6deg) !important;
+    opacity: 0.65 !important;
+  }
+  .entry.js-snapped .treatment-card {
+    transform: scale(1.02) translateZ(0) rotateY(0deg) !important;
+    opacity: 1 !important;
+    box-shadow: 0 10px 24px rgba(89, 116, 95, 0.1) !important;
+  }
   .research-card-inner {
     display: flex;
     flex-direction: column;
