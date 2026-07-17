@@ -3,21 +3,21 @@
   --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Brand Theme: Cream, Forest Green, and Cyan Blue (Logo match) */
+  /* Brand Theme: Warm Cream, Sage Green, and Deep Olive Green */
   --color-bg-dark: #FAF9F5;       /* Warm Soft Cream */
-  --color-primary: #5D7A68;      /* Sage Forest Green */
-  --color-primary-hover: #4D6556;
-  --color-primary-dark: #3A4B40;
-  --color-accent: #00AEEF;        /* Brand Cyan Blue from logo */
-  --color-accent-hover: #008EC3;
-  --color-text-light: #1F2922;    /* Dark Forest Charcoal for text */
-  --color-text-muted: #637C6D;    /* Sage grey-green */
+  --color-primary: #59745F;      /* Calm Sage Green */
+  --color-primary-hover: #485F4D;
+  --color-primary-dark: #354639;
+  --color-accent: #415746;        /* Deep Brand Olive Green */
+  --color-accent-hover: #324436;
+  --color-text-light: #2A382D;    /* Soft Olive-Black for eye comfort */
+  --color-text-muted: #607365;    /* Sage grey-green */
   
-  /* Glassmorphism Specification */
-  --glass-bg: rgba(255, 255, 255, 0.58);
-  --glass-border: rgba(0, 174, 239, 0.15); /* Subtle Cyan Tint */
+  /* Glassmorphism Specification (Soft Warm Cream Glass) */
+  --glass-bg: rgba(244, 241, 233, 0.65);
+  --glass-border: rgba(89, 116, 95, 0.12);
   --glass-blur: blur(12px);
-  --glass-shadow: 0 8px 32px 0 rgba(93, 122, 104, 0.06);
+  --glass-shadow: 0 8px 32px 0 rgba(76, 95, 80, 0.04);
 
   /* Animation Timings */
   --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -303,7 +303,7 @@ h1, h2, h3, h4 {
   background: var(--color-primary);
   color: #ffffff;
   border-color: var(--color-primary);
-  box-shadow: 0 0 15px rgba(0, 174, 239, 0.25);
+  box-shadow: 0 0 15px rgba(89, 116, 95, 0.25);
 }
 
 /* ==========================================================================
@@ -319,8 +319,8 @@ h1, h2, h3, h4 {
     transform: scale(1.05) translateZ(0);
     opacity: 1;
     filter: blur(0);
-    border-color: rgba(0, 174, 239, 0.35);
-    box-shadow: 0 12px 40px rgba(0, 174, 239, 0.15);
+    border-color: rgba(89, 116, 95, 0.25);
+    box-shadow: 0 12px 40px rgba(89, 116, 95, 0.08);
   }
   100% {
     transform: scale(0.85) translateZ(-50px);
@@ -343,8 +343,8 @@ h1, h2, h3, h4 {
   @supports (container-type: scroll-state) {
     @container scroll-state(snapped: x) {
       .treatment-card {
-        border-color: var(--color-accent);
-        box-shadow: 0 12px 40px rgba(0, 174, 239, 0.15);
+        border-color: var(--color-primary);
+        box-shadow: 0 12px 40px rgba(89, 116, 95, 0.12);
       }
     }
   }
@@ -364,8 +364,8 @@ h1, h2, h3, h4 {
 /* JS-based snapped fallback class (for Firefox/Safari) */
 .entry.js-snapped .treatment-card {
   transform: scale(1.05);
-  border-color: var(--color-accent);
-  box-shadow: 0 12px 40px rgba(0, 174, 239, 0.15);
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 40px rgba(89, 116, 95, 0.12);
   opacity: 1;
 }
 
@@ -514,7 +514,7 @@ h1, h2, h3, h4 {
 
 .btn-primary:hover {
   background: var(--color-accent-hover);
-  box-shadow: 0 4px 20px rgba(0, 174, 239, 0.4);
+  box-shadow: 0 4px 20px rgba(65, 87, 70, 0.25);
   transform: translateY(-2px);
 }
 
