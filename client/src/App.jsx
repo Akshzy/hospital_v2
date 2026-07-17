@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BookOpen, Calendar, Mail, MapPin, Phone, Search, Sparkles } from 'lucide-react';
 import TreatmentCarousel from './components/TreatmentCarousel';
 import BookingModal from './components/BookingModal';
@@ -8,6 +8,31 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('home'); // 'home' | 'research' | 'resorts' | 'contacts'
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('');
+
+  // Handle SPA routing and browser history syncing
+  useEffect(() => {
+    const handleLocationChange = () => {
+      const path = window.location.pathname.replace(/^\/|\/$/g, ''); // strip leading/trailing slashes
+      if (['research', 'resorts', 'contacts'].includes(path)) {
+        setActiveTab(path);
+      } else {
+        setActiveTab('home');
+      }
+    };
+
+    // Run on startup
+    handleLocationChange();
+
+    // Listen to back/forward navigation
+    window.addEventListener('popstate', handleLocationChange);
+    return () => window.removeEventListener('popstate', handleLocationChange);
+  }, []);
+
+  const navigateTo = (tab) => {
+    setActiveTab(tab);
+    const path = tab === 'home' ? '/' : `/${tab}`;
+    window.history.pushState(null, '', path);
+  };
 
   const openBooking = (serviceName = '') => {
     setSelectedService(serviceName);
@@ -19,8 +44,10 @@ export default function App() {
     setSelectedService('');
   };
 
+  const bgClass = (activeTab === 'home' || activeTab === 'resorts') ? 'bg-resort' : 'bg-stone';
+
   return (
-    <div className="app-container">
+    <div className={`app-container ${bgClass}`}>
       {/* Decorative Botanical Borders */}
       <div className="botanical-border border-top-left" />
       <div className="botanical-border border-top-right" />
@@ -29,7 +56,7 @@ export default function App() {
 
       {/* Main Header / Navigation */}
       <header className="header">
-        <div className="logo" onClick={() => setActiveTab('home')} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div className="logo" onClick={() => navigateTo('home')} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <img src="/images/sunethri_logo.png" alt="Sunethri Logo" style={{ height: '42px', width: 'auto' }} />
           <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
             <span style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--color-text-light)', letterSpacing: '-0.02em' }}>Sunethri</span>
@@ -40,25 +67,25 @@ export default function App() {
         <nav className="nav glass-panel" style={{ padding: '6px 12px', borderRadius: '30px' }}>
           <button 
             className={`glass-nav-item ${activeTab === 'home' ? 'active' : ''}`}
-            onClick={() => setActiveTab('home')}
+            onClick={() => navigateTo('home')}
           >
             Home
           </button>
           <button 
             className={`glass-nav-item ${activeTab === 'research' ? 'active' : ''}`}
-            onClick={() => setActiveTab('research')}
+            onClick={() => navigateTo('research')}
           >
             Research
           </button>
           <button 
             className={`glass-nav-item ${activeTab === 'resorts' ? 'active' : ''}`}
-            onClick={() => setActiveTab('resorts')}
+            onClick={() => navigateTo('resorts')}
           >
             Resorts
           </button>
           <button 
             className={`glass-nav-item ${activeTab === 'contacts' ? 'active' : ''}`}
-            onClick={() => setActiveTab('contacts')}
+            onClick={() => navigateTo('contacts')}
           >
             Contacts
           </button>
@@ -84,11 +111,11 @@ export default function App() {
             <section className="hero">
               <span style={{ 
                 fontSize: '0.85rem', 
-                color: 'var(--color-primary)', 
-                background: 'rgba(138, 242, 210, 0.1)', 
+                color: 'var(--color-accent)', 
+                background: 'rgba(0, 174, 239, 0.08)', 
                 padding: '6px 16px', 
                 borderRadius: '20px',
-                border: '1px solid rgba(138, 242, 210, 0.2)',
+                border: '1px solid rgba(0, 174, 239, 0.15)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
@@ -113,7 +140,7 @@ export default function App() {
                 <button 
                   className="btn-more" 
                   style={{ padding: '12px 30px' }}
-                  onClick={() => setActiveTab('research')}
+                  onClick={() => navigateTo('research')}
                 >
                   Explore Research
                 </button>
