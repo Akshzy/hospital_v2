@@ -1,0 +1,14 @@
+{
+  "name": "sunethri-ayurveda",
+  "version": "1.0.0",
+  "description": "Sunethri Ayurvedic Hospital and Research Center Web App",
+  "scripts": {
+    "setup": "npm install && npm install --prefix server && npm install --prefix client",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "dev": "npx concurrently \"npm run server\" \"npm run client\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

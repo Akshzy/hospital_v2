@@ -1,0 +1,513 @@
+/* Root Variables and Theme System */
+:root {
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Botanical and Water Palette */
+  --color-bg-dark: #072a24;
+  --color-primary: #8af2d2;
+  --color-primary-hover: #a1fbe0;
+  --color-primary-dark: #004d3d;
+  --color-text-light: #f0fbf8;
+  --color-text-muted: #a6c0b9;
+  
+  /* Glassmorphism Specification */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-blur: blur(12px);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+
+  /* Animation Timings */
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Reset & Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-light);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbar for the main document */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* App Background Container with Pond Ripples Image */
+.app-container {
+  min-height: 100vh;
+  position: relative;
+  background-image: linear-gradient(
+      rgba(7, 42, 36, 0.6), 
+      rgba(7, 42, 36, 0.75)
+    ), 
+    url('/images/pond_background.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Botanical Outline Drawings at Borders (Decorative) */
+.botanical-border {
+  position: fixed;
+  pointer-events: none;
+  opacity: 0.15;
+  z-index: 1;
+  width: 250px;
+  height: 250px;
+  transition: opacity 0.5s ease;
+}
+
+.border-top-left {
+  top: 20px;
+  left: 20px;
+  border-left: 2px solid var(--color-primary);
+  border-top: 2px solid var(--color-primary);
+  border-radius: 20px 0 0 0;
+  width: 100px;
+  height: 100px;
+}
+
+.border-top-right {
+  top: 20px;
+  right: 20px;
+  border-right: 2px solid var(--color-primary);
+  border-top: 2px solid var(--color-primary);
+  border-radius: 0 20px 0 0;
+  width: 100px;
+  height: 100px;
+}
+
+.border-bottom-left {
+  bottom: 20px;
+  left: 20px;
+  border-left: 2px solid var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  border-radius: 0 0 0 20px;
+  width: 100px;
+  height: 100px;
+}
+
+.border-bottom-right {
+  bottom: 20px;
+  right: 20px;
+  border-right: 2px solid var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  border-radius: 0 0 20px 0;
+  width: 100px;
+  height: 100px;
+}
+
+/* Glassmorphism Utility Classes */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+}
+
+.glass-nav-item {
+  padding: 8px 20px;
+  border-radius: 24px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+.glass-nav-item:hover, .glass-nav-item.active {
+  color: var(--color-text-light);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.glass-nav-item.active {
+  background: #ffffff;
+  color: var(--color-bg-dark);
+  font-weight: 600;
+}
+
+/* Horizontal Scroll Container (Carousel) */
+.scroller-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.scroller {
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 24px 0;
+  scrollbar-width: none; /* Firefox */
+}
+
+.scroller::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* Carousel Entry Wrapper (tracks view progress) */
+.entry {
+  flex: 0 0 320px;
+  scroll-snap-align: center;
+  container-type: scroll-state;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+}
+
+/* Card Style inside Entry */
+.treatment-card {
+  width: 100%;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
+  padding: 24px;
+  text-align: center;
+  transition: var(--transition-smooth);
+  transform-style: preserve-3d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.treatment-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.treatment-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+  color: var(--color-text-light);
+}
+
+.treatment-card .subtitle {
+  font-size: 0.85rem;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.treatment-card p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+  line-height: 1.5;
+  height: 68px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.treatment-card .btn-more {
+  padding: 10px 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-text-light);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.treatment-card .btn-more:hover {
+  background: var(--color-primary);
+  color: var(--color-bg-dark);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 15px rgba(138, 242, 210, 0.4);
+}
+
+/* ==========================================================================
+   Modern CSS Scroll-driven scale effect (For supported browsers)
+   ========================================================================== */
+@keyframes card-scale-anim {
+  0% {
+    transform: scale(0.85) translateZ(-50px);
+    opacity: 0.7;
+    filter: blur(2px);
+  }
+  50% {
+    transform: scale(1.05) translateZ(0);
+    opacity: 1;
+    filter: blur(0);
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  }
+  100% {
+    transform: scale(0.85) translateZ(-50px);
+    opacity: 0.7;
+    filter: blur(2px);
+  }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .scroller > .entry {
+    animation: card-scale-anim auto linear both;
+    animation-timeline: view(inline);
+  }
+}
+
+/* ==========================================================================
+   Modern CSS Scroll-state snapping highlights (Alternative / Chrome 133+)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (container-type: scroll-state) {
+    @container scroll-state(snapped: x) {
+      .treatment-card {
+        border-color: var(--color-primary);
+        box-shadow: 0 12px 40px rgba(138, 242, 210, 0.2);
+      }
+    }
+  }
+}
+
+/* Motion sensitive fallback: disable any scaling or flashing animations */
+@media (prefers-reduced-motion: reduce) {
+  .scroller > .entry {
+    animation: none !important;
+  }
+  .treatment-card {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* JS-based snapped fallback class (for Firefox/Safari) */
+.entry.js-snapped .treatment-card {
+  transform: scale(1.05);
+  border-color: var(--color-primary);
+  box-shadow: 0 12px 40px rgba(138, 242, 210, 0.2);
+  opacity: 1;
+}
+
+.entry:not(.js-snapped) .treatment-card {
+  /* Only apply transition when we are using JS fallback */
+  transition: var(--transition-smooth);
+}
+
+/* Modal Styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(4, 20, 17, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  width: 90%;
+  max-width: 550px;
+  border-radius: 24px;
+  overflow: hidden;
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-overlay.open .modal-content {
+  transform: scale(1);
+}
+
+.modal-body {
+  padding: 32px;
+}
+
+/* General Layout Elements */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 40px;
+  position: relative;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-light);
+  letter-spacing: -0.03em;
+}
+
+.logo span {
+  color: var(--color-primary);
+}
+
+.nav {
+  display: flex;
+  gap: 12px;
+}
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  padding: 8px 16px 8px 36px;
+  border-radius: 20px;
+  color: var(--color-text-light);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  outline: none;
+  width: 180px;
+  transition: var(--transition-smooth);
+}
+
+.search-input:focus {
+  width: 240px;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-primary);
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--color-text-muted);
+  width: 14px;
+  height: 14px;
+}
+
+/* Welcome Hero Message */
+.hero {
+  text-align: center;
+  max-width: 700px;
+  margin: 60px auto 20px auto;
+  padding: 0 20px;
+  z-index: 2;
+}
+
+.hero h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.hero p {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 24px;
+}
+
+.btn-primary {
+  padding: 12px 32px;
+  background: var(--color-primary);
+  color: var(--color-bg-dark);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+  box-shadow: 0 0 20px rgba(138, 242, 210, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Page Sections Grid & Inner Components */
+.section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--color-text-muted);
+  margin-bottom: 40px;
+  font-size: 0.95rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero h2 {
+    font-size: 2.2rem;
+  }
+}

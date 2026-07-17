@@ -1,0 +1,297 @@
+import React, { useEffect, useState } from 'react';
+import { Calendar, CheckCircle2, Clock, X } from 'lucide-react';
+
+export default function BookingModal({ isOpen, onClose, defaultService }) {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    date: '',
+    department: 'General Ayurveda',
+    notes: ''
+  });
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState(null); // 'success' | 'error' | null
+
+  // Pre-fill department/service when modal is opened from a specific card
+  useEffect(() => {
+    if (defaultService) {
+      setFormData(prev => ({ ...prev, department: defaultService }));
+    } else {
+      setFormData(prev => ({ ...prev, department: 'General Ayurveda' }));
+    }
+  }, [defaultService, isOpen]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setStatus(null);
+
+    try {
+      const response = await fetch('http://localhost:5005/api/appointments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setStatus('success');
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          date: '',
+          department: 'General Ayurveda',
+          notes: ''
+        });
+      } else {
+        throw new Error(result.error || 'Server error occurred.');
+      }
+    } catch (err) {
+      console.error('Booking submission error:', err);
+      setStatus('error');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Close modal on escape key
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [onClose]);
+
+  return (
+    <div className={`modal-overlay ${isOpen ? 'open' : ''}`} onClick={onClose}>
+      <div 
+        className="modal-content glass-panel" 
+        onClick={(e) => e.stopPropagation()}
+        style={{ border: '1px solid rgba(255,255,255,0.2)' }}
+      >
+        <div 
+          className="modal-header" 
+          style={{ 
+            display: 'flex', 
+            justifyContent: 'space-between', 
+            alignItems: 'center', 
+            padding: '24px 32px 16px 32px',
+            borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+            background: 'rgba(255, 255, 255, 0.03)'
+          }}
+        >
+          <h3 style={{ fontSize: '1.4rem', color: 'var(--color-text-light)' }}>
+            Schedule Consultation
+          </h3>
+          <button 
+            onClick={onClose}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: 'var(--color-text-muted)',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center'
+            }}
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="modal-body" style={{ background: 'var(--color-bg-dark)', color: 'var(--color-text-light)' }}>
+          {status === 'success' ? (
+            <div style={{ textAlign: 'center', padding: '20px 0' }}>
+              <CheckCircle2 size={64} style={{ color: 'var(--color-primary)', marginBottom: '16px' }} />
+              <h4 style={{ fontSize: '1.4rem', marginBottom: '8px' }}>Booking Request Received!</h4>
+              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', marginBottom: '24px' }}>
+                Our health coordinators will review your details and email you within 24 hours to confirm your consultation time.
+              </p>
+              <button className="btn-primary" onClick={onClose}>Done</button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit}>
+              {status === 'error' && (
+                <div style={{ 
+                  background: 'rgba(255, 107, 107, 0.15)', 
+                  border: '1px solid #ff6b6b', 
+                  color: '#ff6b6b', 
+                  padding: '12px', 
+                  borderRadius: '8px', 
+                  fontSize: '0.9rem', 
+                  marginBottom: '20px'
+                }}>
+                  Unable to connect to the booking server. Please check your connection and try again.
+                </div>
+              )}
+
+              <div style={{ marginBottom: '16px' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px' }}>Full Name</label>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Sunethri Patient"
+                  style={{
+                    width: '100%',
+                    padding: '10px 14px',
+                    borderRadius: '8px',
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    border: '1px solid var(--glass-border)',
+                    color: 'white',
+                    fontSize: '0.95rem',
+                    outline: 'none'
+                  }}
+                />
+              </div>
+
+              <div style={{ display: 'flex', gap: '16px', marginBottom: '16px' }}>
+                <div style={{ flex: 1 }}>
+                  <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px' }}>Email Address</label>
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="name@example.com"
+                    style={{
+                      width: '100%',
+                      padding: '10px 14px',
+                      borderRadius: '8px',
+                      background: 'rgba(255, 255, 255, 0.05)',
+                      border: '1px solid var(--glass-border)',
+                      color: 'white',
+                      fontSize: '0.95rem',
+                      outline: 'none'
+                    }}
+                  />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px' }}>Phone Number</label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    required
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="+91 98765 43210"
+                    style={{
+                      width: '100%',
+                      padding: '10px 14px',
+                      borderRadius: '8px',
+                      background: 'rgba(255, 255, 255, 0.05)',
+                      border: '1px solid var(--glass-border)',
+                      color: 'white',
+                      fontSize: '0.95rem',
+                      outline: 'none'
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '16px', marginBottom: '16px' }}>
+                <div style={{ flex: 1 }}>
+                  <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px' }}>Preferred Date</label>
+                  <input
+                    type="date"
+                    name="date"
+                    required
+                    value={formData.date}
+                    onChange={handleChange}
+                    style={{
+                      width: '100%',
+                      padding: '10px 14px',
+                      borderRadius: '8px',
+                      background: 'rgba(255, 255, 255, 0.05)',
+                      border: '1px solid var(--glass-border)',
+                      color: 'white',
+                      fontSize: '0.95rem',
+                      outline: 'none'
+                    }}
+                  />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px' }}>Specialty / Therapy</label>
+                  <select
+                    name="department"
+                    value={formData.department}
+                    onChange={handleChange}
+                    style={{
+                      width: '100%',
+                      padding: '10px 14px',
+                      borderRadius: '8px',
+                      background: 'var(--color-bg-dark)',
+                      border: '1px solid var(--glass-border)',
+                      color: 'white',
+                      fontSize: '0.95rem',
+                      outline: 'none',
+                      height: '42px'
+                    }}
+                  >
+                    <option value="General Ayurveda">General Ayurveda</option>
+                    <option value="Brahmi Rejuvenation">Brahmi Rejuvenation</option>
+                    <option value="Panchakarma Detox">Panchakarma Detox</option>
+                    <option value="Ashwagandha Vitality">Ashwagandha Vitality</option>
+                    <option value="Ghritha Shirodhara">Ghritha Shirodhara</option>
+                    <option value="Ocular Health (Eye Care)">Ocular Health (Eye Care)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style={{ marginBottom: '24px' }}>
+                <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px' }}>Special Health Notes (Optional)</label>
+                <textarea
+                  name="notes"
+                  value={formData.notes}
+                  onChange={handleChange}
+                  placeholder="Describe symptoms, medical history, or specific requests..."
+                  rows="3"
+                  style={{
+                    width: '100%',
+                    padding: '10px 14px',
+                    borderRadius: '8px',
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    border: '1px solid var(--glass-border)',
+                    color: 'white',
+                    fontSize: '0.95rem',
+                    outline: 'none',
+                    resize: 'none'
+                  }}
+                />
+              </div>
+
+              <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+                <button 
+                  type="button" 
+                  className="btn-more" 
+                  onClick={onClose} 
+                  disabled={loading}
+                >
+                  Cancel
+                </button>
+                <button 
+                  type="submit" 
+                  className="btn-primary" 
+                  disabled={loading}
+                >
+                  {loading ? 'Submitting...' : 'Confirm Request'}
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
