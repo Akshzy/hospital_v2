@@ -155,7 +155,7 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
                 />
               </div>
 
-              <div style={{ display: 'flex', gap: '16px', marginBottom: '16px' }}>
+              <div className="form-row">
                 <div style={{ flex: 1 }}>
                   <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px' }}>Email Address</label>
                   <input
@@ -200,7 +200,7 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: '16px', marginBottom: '16px' }}>
+              <div className="form-row">
                 <div style={{ flex: 1 }}>
                   <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px' }}>Preferred Date</label>
                   <input
@@ -271,7 +271,7 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
                 />
               </div>
 
-              <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+              <div className="form-row-actions">
                 <button 
                   type="button" 
                   className="btn-more" 

@@ -523,16 +523,75 @@ h1, h2, h3, h4 {
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
+  .botanical-border {
+    display: none !important; /* Hide decorative borders on tablet/mobile to prevent overlap */
+  }
   .header {
     flex-direction: column;
-    gap: 20px;
-    padding: 20px;
+    gap: 16px;
+    padding: 16px;
+  }
+  .logo img {
+    height: 36px !important; /* Scale down logo slightly */
   }
   .nav {
     flex-wrap: wrap;
     justify-content: center;
+    gap: 6px;
+    padding: 4px 8px !important;
+  }
+  .glass-nav-item {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+  .hero {
+    margin: 30px auto 10px auto;
   }
   .hero h2 {
-    font-size: 2.2rem;
+    font-size: 2rem;
+  }
+  .hero p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Form row elements stack vertically on mobile */
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .form-row-actions {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+    width: 100%;
+  }
+  .form-row-actions button {
+    width: 100%; /* Stretch buttons full-width */
+  }
+}
+
+@media (max-width: 480px) {
+  .entry {
+    flex: 0 0 82vw; /* Slide width relative to viewport for swipe-hint on mobile */
+  }
+  .scroller {
+    gap: 16px; /* Tighter gap on touch screens */
+  }
+  .research-card-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    text-align: center;
+  }
+  .research-card-inner > div {
+    text-align: left;
+  }
+  .section-title {
+    font-size: 1.8rem;
   }
 }

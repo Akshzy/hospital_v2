@@ -117,15 +117,15 @@ export default function ResearchSection() {
                 className="glass-panel"
                 style={{ 
                   padding: '24px', 
-                  border: isExpanded ? '1px solid rgba(138, 242, 210, 0.4)' : '1px solid var(--glass-border)',
+                  border: isExpanded ? '1px solid rgba(0, 174, 239, 0.35)' : '1px solid var(--glass-border)',
                   transition: 'var(--transition-smooth)'
                 }}
               >
-                <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
+                <div className="research-card-inner">
                   <div 
                     style={{ 
-                      background: 'rgba(138, 242, 210, 0.1)', 
-                      color: 'var(--color-primary)', 
+                      background: 'rgba(0, 174, 239, 0.1)', 
+                      color: 'var(--color-accent)', 
                       padding: '12px', 
                       borderRadius: '12px',
                       display: 'flex',
