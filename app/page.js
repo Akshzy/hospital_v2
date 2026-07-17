@@ -47,7 +47,7 @@ export default function Home() {
             Book Appointment
           </button>
           <button 
-            className="btn-more" 
+            className="btn-primary" 
             onClick={scrollToTherapies}
             style={{ padding: '12px 30px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
           >
