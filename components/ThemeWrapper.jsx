@@ -34,7 +34,7 @@ export default function ThemeWrapper({ children }) {
           borderTop: '1px solid var(--glass-border)', 
           padding: '30px 40px', 
           textAlign: 'center',
-          background: 'rgba(4, 20, 17, 0.4)',
+          background: 'transparent',
           zIndex: 5
         }}>
           <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
