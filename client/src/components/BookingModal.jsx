@@ -146,9 +146,9 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '8px',
-                    background: 'rgba(255, 255, 255, 0.05)',
+                    background: 'rgba(255, 255, 255, 0.65)',
                     border: '1px solid var(--glass-border)',
-                    color: 'white',
+                    color: 'var(--color-text-light)',
                     fontSize: '0.95rem',
                     outline: 'none'
                   }}
@@ -169,9 +169,9 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
                       width: '100%',
                       padding: '10px 14px',
                       borderRadius: '8px',
-                      background: 'rgba(255, 255, 255, 0.05)',
+                      background: 'rgba(255, 255, 255, 0.65)',
                       border: '1px solid var(--glass-border)',
-                      color: 'white',
+                      color: 'var(--color-text-light)',
                       fontSize: '0.95rem',
                       outline: 'none'
                     }}
@@ -190,9 +190,9 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
                       width: '100%',
                       padding: '10px 14px',
                       borderRadius: '8px',
-                      background: 'rgba(255, 255, 255, 0.05)',
+                      background: 'rgba(255, 255, 255, 0.65)',
                       border: '1px solid var(--glass-border)',
-                      color: 'white',
+                      color: 'var(--color-text-light)',
                       fontSize: '0.95rem',
                       outline: 'none'
                     }}
@@ -213,9 +213,9 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
                       width: '100%',
                       padding: '10px 14px',
                       borderRadius: '8px',
-                      background: 'rgba(255, 255, 255, 0.05)',
+                      background: 'rgba(255, 255, 255, 0.65)',
                       border: '1px solid var(--glass-border)',
-                      color: 'white',
+                      color: 'var(--color-text-light)',
                       fontSize: '0.95rem',
                       outline: 'none'
                     }}
@@ -231,9 +231,9 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
                       width: '100%',
                       padding: '10px 14px',
                       borderRadius: '8px',
-                      background: 'var(--color-bg-dark)',
+                      background: 'rgba(255, 255, 255, 0.65)',
                       border: '1px solid var(--glass-border)',
-                      color: 'white',
+                      color: 'var(--color-text-light)',
                       fontSize: '0.95rem',
                       outline: 'none',
                       height: '42px'
@@ -261,9 +261,9 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
                     width: '100%',
                     padding: '10px 14px',
                     borderRadius: '8px',
-                    background: 'rgba(255, 255, 255, 0.05)',
+                    background: 'rgba(255, 255, 255, 0.65)',
                     border: '1px solid var(--glass-border)',
-                    color: 'white',
+                    color: 'var(--color-text-light)',
                     fontSize: '0.95rem',
                     outline: 'none',
                     resize: 'none'
