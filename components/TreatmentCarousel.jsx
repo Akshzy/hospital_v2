@@ -7,36 +7,35 @@ import { useBooking } from '@/context/BookingContext';
 export default function TreatmentCarousel() {
   const { openBooking } = useBooking();
   const [selectedTreatment, setSelectedTreatment] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isInteracting, setIsInteracting] = useState(false);
   const scrollerRef = useRef(null);
 
-  // IntersectionObserver Fallback for snapping detection (Firefox/Safari support)
+  // Track active slide index on scroll/snap
   useEffect(() => {
-    // Check if browser natively supports CSS scroll-driven animations and scroll-state container queries
-    const supportsScrollDriven = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
-    const supportsScrollState = CSS.supports('container-type', 'scroll-state');
-
-    // If both are supported natively in CSS, we don't need the JS fallback
-    if (supportsScrollDriven && supportsScrollState) {
-      return;
-    }
-
     const scroller = scrollerRef.current;
     if (!scroller) return;
 
+    const items = scroller.querySelectorAll('.entry');
+    
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           entry.target.classList.toggle('js-snapped', entry.isIntersecting);
+          if (entry.isIntersecting) {
+            const index = Array.from(items).indexOf(entry.target);
+            if (index !== -1) {
+              setActiveIndex(index);
+            }
+          }
         });
       },
       {
         root: scroller,
-        // Card is considered centered (snapped) when inside the center 2% of the scroller area
-        rootMargin: '0px -48%'
+        rootMargin: '0px -48%' // detect when card is centered
       }
     );
 
-    const items = scroller.querySelectorAll('.entry');
     items.forEach((item) => observer.observe(item));
 
     return () => {
@@ -44,9 +43,43 @@ export default function TreatmentCarousel() {
     };
   }, []);
 
+  // Auto-slide timer (every 4 seconds)
+  useEffect(() => {
+    if (isInteracting) return;
+
+    const interval = setInterval(() => {
+      const nextIndex = (activeIndex + 1) % treatments.length;
+      scrollToIndex(nextIndex);
+    }, 4000);
+
+    return () => clearInterval(interval);
+  }, [activeIndex, isInteracting]);
+
+  const scrollToIndex = (index) => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+
+    const items = scroller.querySelectorAll('.entry');
+    if (items.length > index) {
+      items[index].scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'center'
+      });
+      setActiveIndex(index);
+    }
+  };
+
   return (
     <div className="scroller-container">
-      <div className="scroller" ref={scrollerRef}>
+      <div 
+        className="scroller" 
+        ref={scrollerRef}
+        onMouseEnter={() => setIsInteracting(true)}
+        onMouseLeave={() => setIsInteracting(false)}
+        onTouchStart={() => setIsInteracting(true)}
+        onTouchEnd={() => setIsInteracting(false)}
+      >
         {treatments.map((treatment) => (
           <div className="entry" key={treatment.id}>
             <div className="treatment-card">
@@ -63,6 +96,26 @@ export default function TreatmentCarousel() {
               </button>
             </div>
           </div>
+        ))}
+      </div>
+
+      {/* Dot Indicators */}
+      <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '24px' }}>
+        {treatments.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => scrollToIndex(idx)}
+            style={{
+              width: activeIndex === idx ? '24px' : '8px',
+              height: '8px',
+              borderRadius: '4px',
+              background: activeIndex === idx ? 'var(--color-primary)' : 'rgba(89, 116, 95, 0.25)',
+              border: 'none',
+              cursor: 'pointer',
+              transition: 'all 0.3s ease'
+            }}
+            aria-label={`Go to slide ${idx + 1}`}
+          />
         ))}
       </div>
 
