@@ -10,6 +10,12 @@ export default function TreatmentCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isInteracting, setIsInteracting] = useState(false);
   const scrollerRef = useRef(null);
+  const activeIndexRef = useRef(0);
+
+  // Keep the ref updated with the active state index
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
 
   // Track active slide index on scroll/snap
   useEffect(() => {
@@ -43,17 +49,17 @@ export default function TreatmentCarousel() {
     };
   }, []);
 
-  // Auto-slide timer (every 4 seconds)
+  // Stable Auto-slide timer (every 4 seconds)
   useEffect(() => {
     if (isInteracting) return;
 
     const interval = setInterval(() => {
-      const nextIndex = (activeIndex + 1) % treatments.length;
+      const nextIndex = (activeIndexRef.current + 1) % treatments.length;
       scrollToIndex(nextIndex);
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [activeIndex, isInteracting]);
+  }, [isInteracting]);
 
   const scrollToIndex = (index) => {
     const scroller = scrollerRef.current;
@@ -61,11 +67,19 @@ export default function TreatmentCarousel() {
 
     const items = scroller.querySelectorAll('.entry');
     if (items.length > index) {
-      items[index].scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-        inline: 'center'
+      const targetCard = items[index];
+      
+      // Calculate target scroll position to center the card (prevents page vertical jumping)
+      const scrollerWidth = scroller.clientWidth;
+      const cardWidth = targetCard.offsetWidth;
+      const cardLeft = targetCard.offsetLeft;
+      const targetScrollLeft = cardLeft - (scrollerWidth / 2) + (cardWidth / 2);
+
+      scroller.scrollTo({
+        left: targetScrollLeft,
+        behavior: 'smooth'
       });
+      
       setActiveIndex(index);
     }
   };
