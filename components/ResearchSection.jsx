@@ -1,59 +1,13 @@
-import React, { useEffect, useState } from 'react';
+"use client";
+import React, { useState } from 'react';
 import { BookOpen, FileText, Search } from 'lucide-react';
+import { researchPapers } from '@/lib/data';
 
 export default function ResearchSection() {
-  const [papers, setPapers] = useState([]);
-  const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedPaper, setExpandedPaper] = useState(null);
 
-  useEffect(() => {
-    fetch('/api/research')
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to fetch research from API');
-        return res.json();
-      })
-      .then((data) => {
-        setPapers(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.warn('API connection failed. Falling back to local static mock research papers.', err);
-        const localMock = [
-          {
-            id: 'paper-01',
-            title: 'Clinical Efficacy of Brahmi Ghritha in Age-Related Memory Impairment',
-            authors: 'Dr. S. Nair, Dr. R. Verma',
-            journal: 'International Journal of Ayurvedic Research',
-            year: 2025,
-            abstract: 'This randomized double-blind clinical trial evaluates the impact of traditional Brahmi Ghritha formulations on mild cognitive impairment (MCI) in elderly patients over a 6-month period, demonstrating a 34% increase in memory retrieval scores.',
-            tags: ['Brain Health', 'Brahmi', 'Clinical Trial']
-          },
-          {
-            id: 'paper-02',
-            title: 'Doshic Imbalances in Modern Metabolic Disorders: A Panchakarma Case Study',
-            authors: 'Dr. A. Kurup',
-            journal: 'Ayurveda & Integrative Medicine Quarterly',
-            year: 2026,
-            abstract: 'An investigation into how Virechana (purgation therapy) protocols affect lipid profiles and insulin sensitivity in patients diagnosed with metabolic syndrome, showing significant reduction in systemic inflammatory markers.',
-            tags: ['Panchakarma', 'Metabolic Health', 'Detox']
-          },
-          {
-            id: 'paper-03',
-            title: 'Adaptogenic Profile of Ashwagandha (Withania somnifera) in Chronic Stress Management',
-            authors: 'Dr. S. Nair, Dr. K. Patel',
-            journal: 'Herbal Medicine and Phytotherapy Today',
-            year: 2024,
-            abstract: 'A molecular-level study examining how standardized Ashwagandha root extract reduces cortisol levels and dampens the hypothalamic-pituitary-adrenal (HPA) axis under chronic environmental stressors.',
-            tags: ['Ashwagandha', 'Stress', 'Adaptogens']
-          }
-        ];
-        setPapers(localMock);
-        setLoading(false);
-      });
-  }, []);
-
-  const filteredPapers = papers.filter((paper) => {
+  const filteredPapers = researchPapers.filter((paper) => {
     const query = searchQuery.toLowerCase();
     return (
       paper.title.toLowerCase().includes(query) ||
@@ -101,9 +55,7 @@ export default function ResearchSection() {
         </div>
       </div>
 
-      {loading ? (
-        <p style={{ textAlign: 'center', color: 'var(--color-primary)' }}>Loading research papers...</p>
-      ) : filteredPapers.length === 0 ? (
+      {filteredPapers.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '40px', background: 'var(--glass-bg)', borderRadius: '16px', border: '1px solid var(--glass-border)' }}>
           <p style={{ color: 'var(--color-text-muted)' }}>No publications found matching "{searchQuery}"</p>
         </div>
@@ -117,14 +69,14 @@ export default function ResearchSection() {
                 className="glass-panel"
                 style={{ 
                   padding: '24px', 
-                  border: isExpanded ? '1px solid rgba(0, 174, 239, 0.35)' : '1px solid var(--glass-border)',
+                  border: isExpanded ? '1px solid var(--color-primary)' : '1px solid var(--glass-border)',
                   transition: 'var(--transition-smooth)'
                 }}
               >
                 <div className="research-card-inner">
                   <div 
                     style={{ 
-                      background: 'rgba(0, 174, 239, 0.1)', 
+                      background: 'rgba(89, 116, 95, 0.1)', 
                       color: 'var(--color-accent)', 
                       padding: '12px', 
                       borderRadius: '12px',

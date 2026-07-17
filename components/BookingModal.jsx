@@ -1,7 +1,11 @@
+"use client";
 import React, { useEffect, useState } from 'react';
 import { Calendar, CheckCircle2, Clock, X } from 'lucide-react';
+import { useBooking } from '@/context/BookingContext';
 
-export default function BookingModal({ isOpen, onClose, defaultService }) {
+export default function BookingModal() {
+  const { isOpen, serviceName, closeBooking } = useBooking();
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -15,12 +19,12 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
 
   // Pre-fill department/service when modal is opened from a specific card
   useEffect(() => {
-    if (defaultService) {
-      setFormData(prev => ({ ...prev, department: defaultService }));
+    if (serviceName) {
+      setFormData(prev => ({ ...prev, department: serviceName }));
     } else {
       setFormData(prev => ({ ...prev, department: 'General Ayurveda' }));
     }
-  }, [defaultService, isOpen]);
+  }, [serviceName, isOpen]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -65,14 +69,14 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
   // Close modal on escape key
   useEffect(() => {
     const handleEscape = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') closeBooking();
     };
     window.addEventListener('keydown', handleEscape);
     return () => window.removeEventListener('keydown', handleEscape);
-  }, [onClose]);
+  }, [closeBooking]);
 
   return (
-    <div className={`modal-overlay ${isOpen ? 'open' : ''}`} onClick={onClose}>
+    <div className={`modal-overlay ${isOpen ? 'open' : ''}`} onClick={closeBooking}>
       <div 
         className="modal-content glass-panel" 
         onClick={(e) => e.stopPropagation()}
@@ -93,7 +97,7 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
             Schedule Consultation
           </h3>
           <button 
-            onClick={onClose}
+            onClick={closeBooking}
             style={{
               background: 'transparent',
               border: 'none',
@@ -115,7 +119,7 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
               <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', marginBottom: '24px' }}>
                 Our health coordinators will review your details and email you within 24 hours to confirm your consultation time.
               </p>
-              <button className="btn-primary" onClick={onClose}>Done</button>
+              <button className="btn-primary" onClick={closeBooking}>Done</button>
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
@@ -275,7 +279,7 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
                 <button 
                   type="button" 
                   className="btn-more" 
-                  onClick={onClose} 
+                  onClick={closeBooking} 
                   disabled={loading}
                 >
                   Cancel

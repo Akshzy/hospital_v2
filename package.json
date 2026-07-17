@@ -1,19 +1,21 @@
 {
-  "name": "sunethri-ayurveda",
-  "version": "1.0.0",
-  "description": "Sunethri Ayurvedic Hospital and Research Center Web App",
+  "name": "sunethri-nextjs",
+  "version": "0.1.0",
+  "private": true,
   "scripts": {
-    "setup": "npm install && npm install --prefix server && npm install --prefix client",
-    "server": "npm run dev --prefix server",
-    "client": "npm run dev --prefix client",
-    "dev": "npx concurrently \"npm run server\" \"npm run client\"",
-    "build": "npm install --prefix client && npm run build --prefix client"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
   },
   "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^4.19.2"
+    "lucide-react": "^1.25.0",
+    "next": "16.2.10",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10"
   }
 }

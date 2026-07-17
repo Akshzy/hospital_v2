@@ -1,77 +1,16 @@
+"use client";
 import React, { useEffect, useRef, useState } from 'react';
 import { Calendar, Clock, DollarSign, X } from 'lucide-react';
+import { treatments } from '@/lib/data';
+import { useBooking } from '@/context/BookingContext';
 
-export default function TreatmentCarousel({ openBooking }) {
-  const [treatments, setTreatments] = useState([]);
-  const [loading, setLoading] = useState(true);
+export default function TreatmentCarousel() {
+  const { openBooking } = useBooking();
   const [selectedTreatment, setSelectedTreatment] = useState(null);
   const scrollerRef = useRef(null);
 
-  // Fetch treatments from Express backend API
-  useEffect(() => {
-    fetch('/api/treatments')
-      .then((res) => {
-        if (!res.ok) throw new Error('Failed to fetch from API');
-        return res.json();
-      })
-      .then((data) => {
-        setTreatments(data);
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.warn('API connection failed. Falling back to local static mock data.', err);
-        // Local fallback data if backend is offline
-        const localMock = [
-          {
-            id: 'brahmi',
-            title: 'Brahmi Rejuvenation',
-            subtitle: 'Cognitive & Nervous Care',
-            description: 'A deeply soothing therapy utilizing Brahmi-infused oils to nourish brain cells, enhance memory, and reduce mental fatigue and stress.',
-            benefits: ['Enhances cognitive function', 'Relieves chronic stress & anxiety', 'Improves sleep patterns', 'Calms the nervous system'],
-            image: '/images/brahmi.png',
-            duration: '60 mins',
-            price: '$85'
-          },
-          {
-            id: 'panchakarma',
-            title: 'Panchakarma Detox',
-            subtitle: 'Body Purification Therapy',
-            description: 'A five-step detoxification process designed to cleanse the body of deep-seated toxins, restore doshic balance, and revitalize tissues.',
-            benefits: ['Eliminates cellular toxins', 'Balances Vata, Pitta, & Kapha', 'Boosts immune system', 'Improves digestive fire (Agni)'],
-            image: '/images/panchakarma.png',
-            duration: '90 mins',
-            price: '$120'
-          },
-          {
-            id: 'ashwagandha',
-            title: 'Ashwagandha Vitality',
-            subtitle: 'Strength & Restorative Care',
-            description: 'A nourishing muscle and tissue massage using warm Ashwagandha oils, targeting fatigue, joint pain, and boosting physical stamina.',
-            benefits: ['Combats physical weakness', 'Strengthens muscles & joints', 'Reduces inflammation', 'Boosts vitality and energy levels'],
-            image: '/images/ashwagandha.png',
-            duration: '75 mins',
-            price: '$95'
-          },
-          {
-            id: 'shirodhara',
-            title: 'Ghritha Shirodhara',
-            subtitle: 'Tranquility & Sensory Care',
-            description: 'A continuous stream of warm medicated ghee (Ghritha) or oils poured over the forehead, soothing the hypothalamus and sensory channels.',
-            benefits: ['Relieves headaches & migraines', 'Alleviates insomnia', 'Improves sensory organ health', 'Promotes deep state of relaxation'],
-            image: '/images/pond_background.png',
-            duration: '60 mins',
-            price: '$110'
-          }
-        ];
-        setTreatments(localMock);
-        setLoading(false);
-      });
-  }, []);
-
   // IntersectionObserver Fallback for snapping detection (Firefox/Safari support)
   useEffect(() => {
-    if (loading || treatments.length === 0) return;
-
     // Check if browser natively supports CSS scroll-driven animations and scroll-state container queries
     const supportsScrollDriven = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
     const supportsScrollState = CSS.supports('container-type', 'scroll-state');
@@ -103,15 +42,7 @@ export default function TreatmentCarousel({ openBooking }) {
     return () => {
       items.forEach((item) => observer.unobserve(item));
     };
-  }, [loading, treatments]);
-
-  if (loading) {
-    return (
-      <div style={{ textAlign: 'center', padding: '60px', color: 'var(--color-primary)' }}>
-        <p>Loading Sunethri therapies...</p>
-      </div>
-    );
-  }
+  }, []);
 
   return (
     <div className="scroller-container">
@@ -141,7 +72,7 @@ export default function TreatmentCarousel({ openBooking }) {
           <div 
             className="modal-content glass-panel" 
             onClick={(e) => e.stopPropagation()}
-            style={{ maxWidth: '600px', border: '1px solid rgba(138, 242, 210, 0.3)' }}
+            style={{ maxWidth: '600px', border: '1px solid var(--glass-border)' }}
           >
             <div style={{ position: 'relative' }}>
               <img 
@@ -183,7 +114,7 @@ export default function TreatmentCarousel({ openBooking }) {
                 </div>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>
-                    <Clock size={14} className="text-primary" />
+                    <Clock size={14} style={{ color: 'var(--color-primary)' }} />
                     <span>{selectedTreatment.duration}</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '2px', fontSize: '1.1rem', color: 'var(--color-primary)', fontWeight: '600' }}>
