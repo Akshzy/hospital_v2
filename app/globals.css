@@ -189,7 +189,7 @@ h1, h2, h3, h4 {
   gap: 32px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding: 24px 0;
+  padding: 24px calc(50% - 160px); /* Center padding allows first/last cards to align in center */
   scrollbar-width: none; /* Firefox */
 }
 
@@ -591,6 +591,7 @@ h1, h2, h3, h4 {
   }
   .scroller {
     gap: 16px; /* Tighter gap on touch screens */
+    padding: 24px calc(50% - 41vw); /* Centers first/last card on mobile viewport width */
   }
   .research-card-inner {
     display: flex;
