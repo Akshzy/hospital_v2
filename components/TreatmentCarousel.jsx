@@ -11,6 +11,7 @@ export default function TreatmentCarousel() {
   const [isInteracting, setIsInteracting] = useState(false);
   const scrollerRef = useRef(null);
   const activeIndexRef = useRef(0);
+  const directionRef = useRef(1); // 1 = forward, -1 = backward
 
   // Keep the ref updated with the active state index
   useEffect(() => {
@@ -49,13 +50,28 @@ export default function TreatmentCarousel() {
     };
   }, []);
 
-  // Stable Auto-slide timer (every 4 seconds)
+  // Stable Auto-slide timer (every 4 seconds) with ping-pong (bounce) cycle
   useEffect(() => {
     if (isInteracting) return;
 
     const interval = setInterval(() => {
-      const nextIndex = (activeIndexRef.current + 1) % treatments.length;
-      scrollToIndex(nextIndex);
+      const currIndex = activeIndexRef.current;
+      const totalSlides = treatments.length;
+
+      // Determine sliding direction
+      let dir = directionRef.current;
+      if (currIndex >= totalSlides - 1) {
+        dir = -1;
+        directionRef.current = -1;
+      } else if (currIndex <= 0) {
+        dir = 1;
+        directionRef.current = 1;
+      }
+
+      const nextIndex = currIndex + dir;
+      if (nextIndex >= 0 && nextIndex < totalSlides) {
+        scrollToIndex(nextIndex);
+      }
     }, 4000);
 
     return () => clearInterval(interval);
