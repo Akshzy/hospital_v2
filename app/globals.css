@@ -313,25 +313,93 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   Smooth Carousel Snapping Scaling (Uniform across all browsers)
+   3D Coverflow Slide Carousel Effect
    ========================================================================== */
-/* Snapped state for JS fallback */
-.entry.js-snapped .treatment-card {
-  transform: scale(1.03) translateZ(0);
-  opacity: 1;
-  border-color: var(--color-primary);
-  box-shadow: 0 16px 40px rgba(89, 116, 95, 0.12);
+.scroller-container {
+  position: relative;
+  perspective: 1200px; /* Enable 3D depth field */
+  width: 100%;
 }
 
-/* Snapped state for native CSS scroll containers */
+/* Inactive cards on the left: rotate Y to angle towards the center card */
+.entry.slide-left .treatment-card {
+  transform: scale(0.9) translateZ(-100px) rotateY(12deg) !important;
+  opacity: 0.55 !important;
+}
+
+/* Inactive cards on the right: rotate Y to angle towards the center card */
+.entry.slide-right .treatment-card {
+  transform: scale(0.9) translateZ(-100px) rotateY(-12deg) !important;
+  opacity: 0.55 !important;
+}
+
+/* Center card: fully scales up, stands flat, completely opaque, and glows */
+.entry.js-snapped .treatment-card {
+  transform: scale(1.03) translateZ(0) rotateY(0deg) !important;
+  opacity: 1 !important;
+  border-color: var(--color-primary);
+  box-shadow: 0 16px 40px rgba(89, 116, 95, 0.12);
+  z-index: 5;
+}
+
+/* Support native container query snapping */
 @supports (container-type: scroll-state) {
   @container scroll-state(snapped: x) {
     .treatment-card {
-      transform: scale(1.03) translateZ(0);
-      opacity: 1;
+      transform: scale(1.03) translateZ(0) rotateY(0deg) !important;
+      opacity: 1 !important;
       border-color: var(--color-primary);
       box-shadow: 0 16px 40px rgba(89, 116, 95, 0.12);
+      z-index: 5;
     }
+  }
+}
+
+/* Floating Navigation Arrows */
+.arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.arrow-btn.left {
+  left: 24px;
+}
+
+.arrow-btn.right {
+  right: 24px;
+}
+
+.arrow-btn:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 8px 24px rgba(89, 116, 95, 0.2);
+}
+
+.arrow-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+@media (max-width: 768px) {
+  /* Hide physical arrows on tablet/mobile where swipe touches are intuitive */
+  .arrow-btn {
+    display: none;
   }
 }
 

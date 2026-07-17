@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from 'react';
-import { Calendar, Clock, DollarSign, X } from 'lucide-react';
+import { Calendar, ChevronLeft, ChevronRight, Clock, DollarSign, X } from 'lucide-react';
 import { treatments } from '@/lib/data';
 import { useBooking } from '@/context/BookingContext';
 
@@ -102,6 +102,31 @@ export default function TreatmentCarousel() {
 
   return (
     <div className="scroller-container">
+      {/* Navigation Arrows */}
+      <button 
+        className="arrow-btn left" 
+        onClick={() => {
+          setIsInteracting(true);
+          const nextIndex = Math.max(0, activeIndex - 1);
+          scrollToIndex(nextIndex);
+        }}
+        aria-label="Previous Therapy"
+      >
+        <ChevronLeft size={24} />
+      </button>
+
+      <button 
+        className="arrow-btn right" 
+        onClick={() => {
+          setIsInteracting(true);
+          const nextIndex = Math.min(treatments.length - 1, activeIndex + 1);
+          scrollToIndex(nextIndex);
+        }}
+        aria-label="Next Therapy"
+      >
+        <ChevronRight size={24} />
+      </button>
+
       <div 
         className="scroller" 
         ref={scrollerRef}
@@ -110,23 +135,33 @@ export default function TreatmentCarousel() {
         onTouchStart={() => setIsInteracting(true)}
         onTouchEnd={() => setIsInteracting(false)}
       >
-        {treatments.map((treatment) => (
-          <div className="entry" key={treatment.id}>
-            <div className="treatment-card">
-              <img src={treatment.image} alt={treatment.title} />
-              <div className="subtitle">{treatment.subtitle}</div>
-              <h3>{treatment.title}</h3>
-              <p>{treatment.description}</p>
-              <button
-                className="btn-more"
-                onClick={() => setSelectedTreatment(treatment)}
-                id={`btn-read-${treatment.id}`}
-              >
-                Read More
-              </button>
+        {treatments.map((treatment, idx) => {
+          const isCenter = idx === activeIndex;
+          const isLeft = idx < activeIndex;
+          const isRight = idx > activeIndex;
+          let positionClass = '';
+          if (isCenter) positionClass = 'js-snapped';
+          else if (isLeft) positionClass = 'slide-left';
+          else if (isRight) positionClass = 'slide-right';
+
+          return (
+            <div className={`entry ${positionClass}`} key={treatment.id}>
+              <div className="treatment-card">
+                <img src={treatment.image} alt={treatment.title} />
+                <div className="subtitle">{treatment.subtitle}</div>
+                <h3>{treatment.title}</h3>
+                <p>{treatment.description}</p>
+                <button
+                  className="btn-more"
+                  onClick={() => setSelectedTreatment(treatment)}
+                  id={`btn-read-${treatment.id}`}
+                >
+                  Read More
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Dot Indicators */}
