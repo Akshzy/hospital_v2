@@ -14,6 +14,7 @@ export default function ResortsPage() {
         <img 
           src="/images/herbs_mortar.png" 
           alt="Retreat Garden" 
+          className="resort-hero-img"
           style={{ width: '100%', height: '360px', objectFit: 'cover' }}
         />
         <div style={{ padding: '32px' }}>
