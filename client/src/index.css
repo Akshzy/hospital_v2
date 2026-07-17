@@ -3,21 +3,21 @@
   --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Brand Theme: Cream, Sage Green, and Terracotta Red */
-  --color-bg-dark: #FAF7F2;       /* Brand Warm Beige/Cream */
-  --color-primary: #768E77;      /* Brand Olive/Sage Green */
-  --color-primary-hover: #5F7460;
-  --color-primary-dark: #435244;
-  --color-accent: #B0694B;        /* Terracotta/Brick Red from roof tiles */
-  --color-accent-hover: #96563A;
-  --color-text-light: #242E25;    /* Softer Dark Forest Green for readability */
-  --color-text-muted: #6B7D6E;    /* Sage grey-green for captions */
+  /* Brand Theme: Cream, Forest Green, and Cyan Blue (Logo match) */
+  --color-bg-dark: #FAF9F5;       /* Warm Soft Cream */
+  --color-primary: #5D7A68;      /* Sage Forest Green */
+  --color-primary-hover: #4D6556;
+  --color-primary-dark: #3A4B40;
+  --color-accent: #00AEEF;        /* Brand Cyan Blue from logo */
+  --color-accent-hover: #008EC3;
+  --color-text-light: #1F2922;    /* Dark Forest Charcoal for text */
+  --color-text-muted: #637C6D;    /* Sage grey-green */
   
   /* Glassmorphism Specification */
-  --glass-bg: rgba(255, 255, 255, 0.52);
-  --glass-border: rgba(118, 142, 119, 0.18);
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-border: rgba(0, 174, 239, 0.15); /* Subtle Cyan Tint */
   --glass-blur: blur(12px);
-  --glass-shadow: 0 8px 32px 0 rgba(118, 130, 119, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(93, 122, 104, 0.06);
 
   /* Animation Timings */
   --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -64,11 +64,10 @@ h1, h2, h3, h4 {
 .app-container {
   min-height: 100vh;
   position: relative;
-  background-image: linear-gradient(
-      rgba(250, 247, 242, 0.35), 
-      rgba(250, 247, 242, 0.6)
-    ), 
-    url('/images/sunethri_bg.jpg');
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(255, 255, 240, 0.45) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(rgba(250, 249, 245, 0.25), rgba(250, 249, 245, 0.55)), 
+    url('/images/sunethri_light_bg.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -214,6 +213,30 @@ h1, h2, h3, h4 {
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Light shimmer / reflection effect */
+.treatment-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: 0.8s;
+}
+
+.treatment-card:hover::before {
+  left: 150%;
 }
 
 .treatment-card img {
@@ -269,7 +292,7 @@ h1, h2, h3, h4 {
   background: var(--color-primary);
   color: #ffffff;
   border-color: var(--color-primary);
-  box-shadow: 0 0 15px rgba(118, 142, 119, 0.35);
+  box-shadow: 0 0 15px rgba(0, 174, 239, 0.25);
 }
 
 /* ==========================================================================
@@ -285,8 +308,8 @@ h1, h2, h3, h4 {
     transform: scale(1.05) translateZ(0);
     opacity: 1;
     filter: blur(0);
-    border-color: rgba(255, 255, 255, 0.4);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(0, 174, 239, 0.35);
+    box-shadow: 0 12px 40px rgba(0, 174, 239, 0.15);
   }
   100% {
     transform: scale(0.85) translateZ(-50px);
@@ -309,8 +332,8 @@ h1, h2, h3, h4 {
   @supports (container-type: scroll-state) {
     @container scroll-state(snapped: x) {
       .treatment-card {
-        border-color: var(--color-primary);
-        box-shadow: 0 12px 40px rgba(118, 142, 119, 0.25);
+        border-color: var(--color-accent);
+        box-shadow: 0 12px 40px rgba(0, 174, 239, 0.15);
       }
     }
   }
@@ -330,8 +353,8 @@ h1, h2, h3, h4 {
 /* JS-based snapped fallback class (for Firefox/Safari) */
 .entry.js-snapped .treatment-card {
   transform: scale(1.05);
-  border-color: var(--color-primary);
-  box-shadow: 0 12px 40px rgba(118, 142, 119, 0.25);
+  border-color: var(--color-accent);
+  box-shadow: 0 12px 40px rgba(0, 174, 239, 0.15);
   opacity: 1;
 }
 
@@ -480,7 +503,7 @@ h1, h2, h3, h4 {
 
 .btn-primary:hover {
   background: var(--color-accent-hover);
-  box-shadow: 0 4px 15px rgba(176, 105, 75, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 174, 239, 0.4);
   transform: translateY(-2px);
 }
 

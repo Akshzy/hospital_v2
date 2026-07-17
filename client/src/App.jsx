@@ -29,9 +29,12 @@ export default function App() {
 
       {/* Main Header / Navigation */}
       <header className="header">
-        <div className="logo" onClick={() => setActiveTab('home')} style={{ cursor: 'pointer' }}>
-          <Sparkles size={24} style={{ color: 'var(--color-primary)' }} />
-          <div>Sunethri <span>Ayurveda</span></div>
+        <div className="logo" onClick={() => setActiveTab('home')} style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <img src="/images/sunethri_logo.png" alt="Sunethri Logo" style={{ height: '42px', width: 'auto' }} />
+          <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
+            <span style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--color-text-light)', letterSpacing: '-0.02em' }}>Sunethri</span>
+            <span style={{ fontSize: '0.75rem', fontWeight: '600', color: 'var(--color-primary)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Ayurveda</span>
+          </div>
         </div>
         
         <nav className="nav glass-panel" style={{ padding: '6px 12px', borderRadius: '30px' }}>
