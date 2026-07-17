@@ -15,6 +15,9 @@ export default function ThemeWrapper({ children }) {
   return (
     <BookingProvider>
       <div className={`app-container ${bgClass}`}>
+        {/* Atmospheric Volumetric Sunlight Flare */}
+        <div className="sunlight-glow" />
+
         {/* Decorative Botanical Borders */}
         <div className="botanical-border border-top-left" />
         <div className="botanical-border border-top-right" />

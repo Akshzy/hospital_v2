@@ -208,7 +208,6 @@ h1, h2, h3, h4 {
   perspective: 1000px;
 }
 
-/* Card Style inside Entry */
 .treatment-card {
   width: 100%;
   background: var(--glass-bg);
@@ -219,13 +218,20 @@ h1, h2, h3, h4 {
   border-radius: 24px;
   padding: 24px;
   text-align: center;
-  transition: var(--transition-smooth);
   transform-style: preserve-3d;
   display: flex;
   flex-direction: column;
   align-items: center;
   position: relative;
   overflow: hidden;
+  
+  /* Blended, hardware-accelerated transitions */
+  transform: scale(0.92);
+  opacity: 0.65;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.5s ease,
+              box-shadow 0.5s ease;
 }
 
 /* Light shimmer / reflection effect */
@@ -307,71 +313,35 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   Modern CSS Scroll-driven scale effect (For supported browsers)
+   Smooth Carousel Snapping Scaling (Uniform across all browsers)
    ========================================================================== */
-@keyframes card-scale-anim {
-  0% {
-    transform: scale(0.85) translateZ(-50px);
-    opacity: 0.7;
-    filter: blur(2px);
-  }
-  50% {
-    transform: scale(1.05) translateZ(0);
-    opacity: 1;
-    filter: blur(0);
-    border-color: rgba(89, 116, 95, 0.25);
-    box-shadow: 0 12px 40px rgba(89, 116, 95, 0.08);
-  }
-  100% {
-    transform: scale(0.85) translateZ(-50px);
-    opacity: 0.7;
-    filter: blur(2px);
-  }
+/* Snapped state for JS fallback */
+.entry.js-snapped .treatment-card {
+  transform: scale(1.03) translateZ(0);
+  opacity: 1;
+  border-color: var(--color-primary);
+  box-shadow: 0 16px 40px rgba(89, 116, 95, 0.12);
 }
 
-@supports ((animation-timeline: view()) and (animation-range: entry)) {
-  .scroller > .entry {
-    animation: card-scale-anim auto linear both;
-    animation-timeline: view(inline);
-  }
-}
-
-/* ==========================================================================
-   Modern CSS Scroll-state snapping highlights (Alternative / Chrome 133+)
-   ========================================================================== */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (container-type: scroll-state) {
-    @container scroll-state(snapped: x) {
-      .treatment-card {
-        border-color: var(--color-primary);
-        box-shadow: 0 12px 40px rgba(89, 116, 95, 0.12);
-      }
+/* Snapped state for native CSS scroll containers */
+@supports (container-type: scroll-state) {
+  @container scroll-state(snapped: x) {
+    .treatment-card {
+      transform: scale(1.03) translateZ(0);
+      opacity: 1;
+      border-color: var(--color-primary);
+      box-shadow: 0 16px 40px rgba(89, 116, 95, 0.12);
     }
   }
 }
 
 /* Motion sensitive fallback: disable any scaling or flashing animations */
 @media (prefers-reduced-motion: reduce) {
-  .scroller > .entry {
-    animation: none !important;
-  }
   .treatment-card {
     transition: none !important;
     transform: none !important;
+    opacity: 1 !important;
   }
-}
-
-/* JS-based snapped fallback class (for Firefox/Safari) */
-.entry.js-snapped .treatment-card {
-  transform: scale(1.05);
-  border-color: var(--color-primary);
-  box-shadow: 0 12px 40px rgba(89, 116, 95, 0.12);
-  opacity: 1;
-}
-
-.entry:not(.js-snapped) .treatment-card {
-  /* Only apply transition when we are using JS fallback */
-  transition: var(--transition-smooth);
 }
 
 /* Modal Styling */
@@ -605,5 +575,36 @@ h1, h2, h3, h4 {
   }
   .section-title {
     font-size: 1.8rem;
+  }
+}
+
+/* ==========================================================================
+   Premium Atmospheric Visual Effects (Volumetric Sunlight Glow)
+   ========================================================================== */
+.sunlight-glow {
+  position: fixed;
+  top: -150px;
+  left: -150px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 255, 245, 0.45) 0%, rgba(255, 255, 255, 0) 70%);
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  animation: sway-light 12s ease-in-out infinite alternate;
+}
+
+@keyframes sway-light {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(60px, 40px) scale(1.15);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-30px, 20px) scale(0.95);
+    opacity: 0.5;
   }
 }
