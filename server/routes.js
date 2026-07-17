@@ -109,6 +109,7 @@ router.post('/appointments', (req, res) => {
     createdAt: new Date().toISOString()
   };
 
+  let savedLocally = false;
   try {
     let appointments = [];
     if (fs.existsSync(APPOINTMENTS_FILE)) {
@@ -118,16 +119,17 @@ router.post('/appointments', (req, res) => {
 
     appointments.push(newAppointment);
     fs.writeFileSync(APPOINTMENTS_FILE, JSON.stringify(appointments, null, 2));
-
-    res.status(201).json({
-      success: true,
-      message: 'Appointment request received successfully.',
-      appointment: newAppointment
-    });
+    savedLocally = true;
   } catch (error) {
-    console.error('Error saving appointment:', error);
-    res.status(500).json({ error: 'Failed to save appointment. Please try again later.' });
+    console.warn('Unable to persist appointment to local file (expected on stateless/read-only hosting like Vercel):', error.message);
   }
+
+  res.status(201).json({
+    success: true,
+    message: 'Appointment request received successfully.',
+    appointment: newAppointment,
+    persisted: savedLocally
+  });
 });
 
 export default router;

@@ -8,7 +8,7 @@ export default function ResearchSection() {
   const [expandedPaper, setExpandedPaper] = useState(null);
 
   useEffect(() => {
-    fetch('http://localhost:5005/api/research')
+    fetch('/api/research')
       .then((res) => {
         if (!res.ok) throw new Error('Failed to fetch research from API');
         return res.json();

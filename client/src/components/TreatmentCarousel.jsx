@@ -9,7 +9,7 @@ export default function TreatmentCarousel({ openBooking }) {
 
   // Fetch treatments from Express backend API
   useEffect(() => {
-    fetch('http://localhost:5005/api/treatments')
+    fetch('/api/treatments')
       .then((res) => {
         if (!res.ok) throw new Error('Failed to fetch from API');
         return res.json();

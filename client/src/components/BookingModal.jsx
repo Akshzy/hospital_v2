@@ -33,7 +33,7 @@ export default function BookingModal({ isOpen, onClose, defaultService }) {
     setStatus(null);
 
     try {
-      const response = await fetch('http://localhost:5005/api/appointments', {
+      const response = await fetch('/api/appointments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
