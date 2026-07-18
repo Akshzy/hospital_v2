@@ -68,7 +68,7 @@ export default function ResearchSection() {
             </div>
           </div>
 
-          <div style={{ borderTop: '1px solid rgba(89, 116, 95, 0.1)', paddingTop: '20px' }}>
+          <div className="sidebar-projects-list" style={{ borderTop: '1px solid rgba(89, 116, 95, 0.1)', paddingTop: '20px' }}>
             <div className="sidebar-links-title">Clinical Projects</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               {filteredPapers.map((paper, index) => (

@@ -57,7 +57,7 @@ export default function InpatientInfoPage() {
         </div>
 
         {/* Info Layout Split */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '48px', marginBottom: '40px' }}>
+        <div className="info-split-grid" style={{ marginBottom: '40px' }}>
           
           {/* Left Column: What We Offer */}
           <div>
@@ -132,7 +132,7 @@ export default function InpatientInfoPage() {
             We provide dedicated spaces to ensure comfort, play, and reading opportunities for patients and families during their healing journey.
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+          <div className="facilities-grid">
             
             {/* Facility 1: Playground */}
             <div className="glass-panel" style={{ overflow: 'hidden', padding: 0, border: '1px solid var(--glass-border)', display: 'flex', flexDirection: 'column' }}>

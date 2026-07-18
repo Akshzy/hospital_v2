@@ -283,7 +283,7 @@ export default function BlogPage() {
             {/* Category Filter */}
             <div style={{ borderTop: '1px solid rgba(89, 116, 95, 0.1)', paddingTop: '20px' }}>
               <div className="sidebar-links-title">Categories</div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              <div className="category-tabs-container" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {categories.map((cat, idx) => (
                   <div 
                     key={idx} 

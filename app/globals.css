@@ -914,6 +914,73 @@ h1, h2, h3, h4 {
     width: 100% !important;
     box-shadow: 0 4px 16px rgba(89, 116, 95, 0.06) !important;
   }
+
+  /* Grid overhauls for cleaner vertical stack */
+  .info-split-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+  .facilities-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  /* Hide project title navigation in sidebar on mobile (use scrolling feed) */
+  .sidebar-projects-list {
+    display: none !important;
+  }
+
+  /* Horizontal scrolling category filter tabs for mobile */
+  .category-tabs-container {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    padding: 4px 0 8px 0 !important;
+    gap: 8px !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Hide standard Firefox scrollbar */
+  }
+  .category-tabs-container::-webkit-scrollbar {
+    display: none; /* Hide Chrome/Safari scrollbar */
+  }
+  .category-tabs-container .sidebar-link-item {
+    white-space: nowrap !important;
+    padding: 8px 16px !important;
+    border-radius: 20px !important;
+    border: 1px solid var(--glass-border) !important;
+    background: rgba(89, 116, 95, 0.04) !important;
+    font-size: 0.85rem !important;
+  }
+  .category-tabs-container .sidebar-link-item:hover,
+  .category-tabs-container .sidebar-link-item.active {
+    background: var(--color-primary) !important;
+    color: #ffffff !important;
+    border-color: var(--color-primary) !important;
+    transform: none !important;
+  }
+
+  /* Refine About Section images on mobile to sit side-by-side cleanly */
+  .about-image-collage {
+    display: flex !important;
+    gap: 12px !important;
+    height: auto !important;
+  }
+  .about-collage-img {
+    position: relative !important;
+    width: 50% !important;
+    height: auto !important;
+    aspect-ratio: 4/3 !important;
+    bottom: auto !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: 0 8px 24px rgba(89, 116, 95, 0.1) !important;
+  }
+  .about-collage-img.secondary {
+    border-width: 1px !important; /* Revert thicker border */
+  }
 }
 
 /* Mobile Drawer Styles */
