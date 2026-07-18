@@ -63,7 +63,7 @@ export default function Home() {
             <img src="/images/sunethri_building.jpg" alt="Sunethri Ayurvedashram Building" />
           </div>
           <div className="about-collage-img secondary">
-            <img src="/images/sunethri_ashram.jpg" alt="Ayurvedic Ashram Sanctuary" />
+            <img src="/images/sunethri_building_wide.jpg" alt="Ayurvedic Ashram Sanctuary Wide View" />
           </div>
         </div>
         <div className="about-content">
