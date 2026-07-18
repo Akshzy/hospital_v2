@@ -1,14 +1,12 @@
 "use client";
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useBooking } from '@/context/BookingContext';
-import { Menu, X, Phone, MapPin } from 'lucide-react';
 
 export default function Header() {
   const pathname = usePathname();
   const { openBooking } = useBooking();
-  const [menuOpen, setMenuOpen] = useState(false);
 
   // Helper to determine if link is active
   const isActive = (path) => {
@@ -17,13 +15,26 @@ export default function Header() {
     return false;
   };
 
-  const handleMobileNavClick = () => {
-    setMenuOpen(false);
+  const handleAnchorClick = (e, id) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      const element = document.getElementById(id);
+      if (element) {
+        // Adjust scroll offset slightly to clear the sticky header
+        const offset = 80;
+        const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+          top: elementPosition - offset,
+          behavior: 'smooth'
+        });
+      }
+    }
   };
 
   return (
-    <>
-      <header className="header">
+    <header className="header">
+      {/* Top Main Row */}
+      <div className="header-top-row">
         <Link href="/" className="logo" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <img src="/images/sunethri_logo.png" alt="Sunethri Logo" style={{ height: '42px', width: 'auto' }} />
           <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
@@ -51,94 +62,49 @@ export default function Header() {
           </Link>
         </nav>
 
-        <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
-          <button 
-            className="btn-primary desktop-only-btn" 
-            style={{ padding: '8px 20px', fontSize: '0.9rem' }}
-            onClick={() => openBooking()}
-            id="btn-header-book"
-          >
-            Consult Now
-          </button>
-
-          {/* Hamburger Menu Toggle (Mobile Only) */}
-          <button 
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="mobile-menu-toggle"
-            aria-label="Toggle Menu"
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: 'var(--color-text-light)',
-              cursor: 'pointer',
-              padding: '6px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}
-          >
-            <Menu size={26} />
-          </button>
-        </div>
-      </header>
-
-      {/* Mobile Drawer Overlay */}
-      <div className={`mobile-nav-overlay ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(false)}>
-        <div className="mobile-nav-content glass-panel" onClick={(e) => e.stopPropagation()}>
-          <div className="mobile-nav-header">
-            <Link href="/" className="logo" onClick={handleMobileNavClick} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <img src="/images/sunethri_logo.png" alt="Sunethri Logo" style={{ height: '36px', width: 'auto' }} />
-              <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
-                <span style={{ fontSize: '1.15rem', fontWeight: '800', color: 'var(--color-text-light)', letterSpacing: '-0.02em' }}>Sunethri</span>
-                <span style={{ fontSize: '0.7rem', fontWeight: '600', color: 'var(--color-primary)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Ayurveda</span>
-              </div>
-            </Link>
-            <button 
-              onClick={() => setMenuOpen(false)}
-              style={{ background: 'transparent', border: 'none', color: 'var(--color-text-light)', cursor: 'pointer', padding: '4px' }}
-            >
-              <X size={24} />
-            </button>
-          </div>
-
-          <nav className="mobile-nav-links">
-            <Link href="/" className={`mobile-nav-link ${isActive('/') ? 'active' : ''}`} onClick={handleMobileNavClick}>
-              Home
-            </Link>
-            <Link href="/research" className={`mobile-nav-link ${isActive('/research') ? 'active' : ''}`} onClick={handleMobileNavClick}>
-              Research
-            </Link>
-            <Link href="/inpatient-info" className={`mobile-nav-link ${isActive('/inpatient-info') ? 'active' : ''}`} onClick={handleMobileNavClick}>
-              Inpatient Info
-            </Link>
-            <Link href="/blog" className={`mobile-nav-link ${isActive('/blog') ? 'active' : ''}`} onClick={handleMobileNavClick}>
-              Blog
-            </Link>
-            <Link href="/contacts" className={`mobile-nav-link ${isActive('/contacts') ? 'active' : ''}`} onClick={handleMobileNavClick}>
-              Contacts
-            </Link>
-          </nav>
-
-          <div className="mobile-nav-footer">
-            <button 
-              className="btn-primary" 
-              style={{ width: '100%', padding: '12px 0', fontSize: '0.98rem', marginBottom: '24px', fontWeight: '600' }}
-              onClick={() => { setMenuOpen(false); openBooking(); }}
-            >
-              Consult Now
-            </button>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', borderTop: '1px solid rgba(89, 116, 95, 0.1)', paddingTop: '16px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
-                <Phone size={14} className="text-primary" /> 099477 67386
-              </div>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.82rem', color: 'var(--color-text-muted)', lineHeight: '1.4' }}>
-                <MapPin size={14} className="text-primary" style={{ flexShrink: 0, marginTop: '2px' }} />
-                <span>Trikkur Post Office, Thrissur, Kerala</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* Consult Button */}
+        <button 
+          className="btn-primary header-consult-btn" 
+          style={{ padding: '8px 20px', fontSize: '0.9rem' }}
+          onClick={() => openBooking()}
+          id="btn-header-book"
+        >
+          Consult Now
+        </button>
       </div>
-    </>
+
+      {/* Mobile Sticky Horizontal Navigation Scroll Pills (Visible on Mobile Only) */}
+      <nav className="mobile-scroll-pills-nav">
+        <Link href="/" className={`mobile-nav-pill ${isActive('/') ? 'active' : ''}`}>
+          Home
+        </Link>
+        <Link href="/research" className={`mobile-nav-pill ${isActive('/research') ? 'active' : ''}`}>
+          Research
+        </Link>
+        <Link href="/inpatient-info" className={`mobile-nav-pill ${isActive('/inpatient-info') ? 'active' : ''}`}>
+          Inpatient
+        </Link>
+        <Link href="/blog" className={`mobile-nav-pill ${isActive('/blog') ? 'active' : ''}`}>
+          Blog
+        </Link>
+        <Link 
+          href="/#reviews-section" 
+          onClick={(e) => handleAnchorClick(e, 'reviews-section')}
+          className="mobile-nav-pill"
+        >
+          Reviews
+        </Link>
+        <Link 
+          href="/#support-section" 
+          onClick={(e) => handleAnchorClick(e, 'support-section')}
+          className="mobile-nav-pill"
+        >
+          Support Us
+        </Link>
+        <Link href="/contacts" className={`mobile-nav-pill ${isActive('/contacts') ? 'active' : ''}`}>
+          Contacts
+        </Link>
+      </nav>
+    </header>
   );
 }
