@@ -67,8 +67,8 @@ export default function Home() {
           </div>
         </div>
         <div className="about-content">
-          <span className="about-badge">🌿 About Us</span>
-          <h2 className="about-heading">Where Healing is Rooted in Truth, Care, and Tradition</h2>
+          <h2 className="about-title">🌿 About Us</h2>
+          <h3 className="about-subheading">Where Healing is Rooted in Truth, Care, and Tradition</h3>
           <p className="about-text">
             Sunethri Ayurvedashram and Research Centre (SARC) is a classical Ayurveda healing center founded in 2006 by Vaidya M. Prasad and Vaidya Sheniya Varma. Nestled in the serene village of Mathikkunnu near the ancient Trikkur Mahadeva Cave Temple, Sunethri is more than a hospital — it is a sacred space for transformative living.
           </p>
