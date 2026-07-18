@@ -1045,14 +1045,16 @@ h1, h2, h3, h4 {
 
 /* Elegant research project card */
 .research-project-card {
-  padding-bottom: 32px;
-  border-bottom: 1px solid rgba(89, 116, 95, 0.12);
-  transition: all 0.3s ease;
+  padding: 24px;
+  margin: 0 -24px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.research-project-card:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
+.research-project-card:hover {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(89, 116, 95, 0.12);
 }
 
 .research-project-title {
