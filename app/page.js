@@ -58,8 +58,13 @@ export default function Home() {
 
       {/* About Us Section */}
       <section className="about-grid">
-        <div className="about-image-wrapper">
-          <img src="/images/sunethri_ashram.jpg" alt="Sunethri Ayurvedashram" />
+        <div className="about-image-collage">
+          <div className="about-collage-img primary">
+            <img src="/images/sunethri_building.jpg" alt="Sunethri Ayurvedashram Building" />
+          </div>
+          <div className="about-collage-img secondary">
+            <img src="/images/sunethri_ashram.jpg" alt="Ayurvedic Ashram Sanctuary" />
+          </div>
         </div>
         <div className="about-content">
           <span className="about-badge">🌿 About Us</span>
