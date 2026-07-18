@@ -73,3 +73,49 @@ export async function POST(request) {
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
+
+export async function DELETE(request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get('id');
+    const password = searchParams.get('password');
+
+    // Administrative passcode check
+    if (password !== 'sunethri123') {
+      return NextResponse.json({ error: 'Unauthorized: Invalid credentials.' }, { status: 401 });
+    }
+
+    if (!id) {
+      return NextResponse.json({ error: 'Missing required post ID.' }, { status: 400 });
+    }
+
+    const posts = readPostsFromFile();
+    const updatedPosts = posts.filter(post => post.id !== id);
+
+    if (posts.length === updatedPosts.length) {
+      return NextResponse.json({ error: 'Blog post not found.' }, { status: 404 });
+    }
+
+    let savedLocally = false;
+    try {
+      const dirPath = path.dirname(POSTS_FILE);
+      if (!fs.existsSync(dirPath)) {
+        fs.mkdirSync(dirPath, { recursive: true });
+      }
+      fs.writeFileSync(POSTS_FILE, JSON.stringify(updatedPosts, null, 2));
+      savedLocally = true;
+    } catch (error) {
+      console.warn('Unable to persist updated posts to local file:', error.message);
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: 'Blog post deleted successfully.',
+      persisted: savedLocally
+    }, { status: 200 });
+
+  } catch (error) {
+    console.error('API Error in blog deletion:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  }
+}

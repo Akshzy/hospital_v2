@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
-import { Search, BookOpen, PenTool, Lock, LogOut, ChevronRight, ArrowLeft, BookOpenCheck } from 'lucide-react';
+import { Search, BookOpen, PenTool, Lock, LogOut, ChevronRight, ArrowLeft, Trash2 } from 'lucide-react';
 
 export default function BlogPage() {
   const [posts, setPosts] = useState([]);
@@ -95,7 +95,7 @@ export default function BlogPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...newPost,
-          password: 'sunethri123' // Authenticates with simple API security
+          password: 'sunethri123'
         })
       });
 
@@ -118,6 +118,33 @@ export default function BlogPage() {
       setPublishStatus('error');
     } finally {
       setLoading(false);
+    }
+  };
+
+  // Handle Post Deletion
+  const handleDeletePost = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this administrative entry? This action is permanent.")) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`/api/posts?id=${id}&password=sunethri123`, {
+        method: 'DELETE'
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setPosts(prev => prev.filter(post => post.id !== id));
+        if (readingPost && readingPost.id === id) {
+          setReadingPost(null);
+        }
+      } else {
+        alert(data.error || 'Failed to delete the post.');
+      }
+    } catch (err) {
+      console.error('Delete error:', err);
+      alert('Network error. Unable to connect to backend.');
     }
   };
 
@@ -145,24 +172,46 @@ export default function BlogPage() {
       {/* Mode A: Detailed Read View */}
       {readingPost ? (
         <div style={{ animation: 'fadeIn 0.3s ease' }}>
-          <button 
-            onClick={() => setReadingPost(null)}
-            style={{ 
-              background: 'transparent', 
-              border: 'none', 
-              color: 'var(--color-primary)', 
-              display: 'inline-flex', 
-              alignItems: 'center', 
-              gap: '8px', 
-              cursor: 'pointer', 
-              fontSize: '0.95rem',
-              fontWeight: '600',
-              marginBottom: '32px',
-              padding: 0
-            }}
-          >
-            <ArrowLeft size={18} /> Back to Journal Index
-          </button>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px', marginBottom: '32px' }}>
+            <button 
+              onClick={() => setReadingPost(null)}
+              style={{ 
+                background: 'transparent', 
+                border: 'none', 
+                color: 'var(--color-primary)', 
+                display: 'inline-flex', 
+                alignItems: 'center', 
+                gap: '8px', 
+                cursor: 'pointer', 
+                fontSize: '0.95rem',
+                fontWeight: '600',
+                padding: 0
+              }}
+            >
+              <ArrowLeft size={18} /> Back to Journal Index
+            </button>
+
+            {isAdmin && (
+              <button 
+                onClick={() => handleDeletePost(readingPost.id)}
+                style={{ 
+                  background: 'rgba(255, 107, 107, 0.08)', 
+                  border: '1px solid rgba(255, 107, 107, 0.15)', 
+                  borderRadius: '12px',
+                  color: '#ff6b6b', 
+                  display: 'inline-flex', 
+                  alignItems: 'center', 
+                  gap: '6px', 
+                  cursor: 'pointer', 
+                  fontSize: '0.9rem',
+                  fontWeight: '600',
+                  padding: '10px 20px'
+                }}
+              >
+                <Trash2 size={16} /> Delete Article
+              </button>
+            )}
+          </div>
 
           <article style={{ maxWidth: '750px', margin: '0 auto' }}>
             <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '16px' }}>
@@ -475,24 +524,48 @@ export default function BlogPage() {
                       {post.content}
                     </p>
 
-                    <button 
-                      onClick={() => setReadingPost(post)}
-                      style={{ 
-                        background: 'transparent', 
-                        border: 'none', 
-                        color: 'var(--color-primary)', 
-                        display: 'inline-flex', 
-                        alignItems: 'center', 
-                        gap: '6px', 
-                        cursor: 'pointer', 
-                        fontSize: '0.9rem',
-                        fontWeight: '600',
-                        padding: 0
-                      }}
-                      className="read-thought-btn"
-                    >
-                      Read Full Article <ChevronRight size={16} />
-                    </button>
+                    <div style={{ display: 'flex', alignItems: 'center' }}>
+                      <button 
+                        onClick={() => setReadingPost(post)}
+                        style={{ 
+                          background: 'transparent', 
+                          border: 'none', 
+                          color: 'var(--color-primary)', 
+                          display: 'inline-flex', 
+                          alignItems: 'center', 
+                          gap: '6px', 
+                          cursor: 'pointer', 
+                          fontSize: '0.9rem',
+                          fontWeight: '600',
+                          padding: 0
+                        }}
+                        className="read-thought-btn"
+                      >
+                        Read Full Article <ChevronRight size={16} />
+                      </button>
+
+                      {isAdmin && (
+                        <button 
+                          onClick={() => handleDeletePost(post.id)}
+                          style={{ 
+                            background: 'transparent', 
+                            border: 'none', 
+                            color: '#ff6b6b', 
+                            display: 'inline-flex', 
+                            alignItems: 'center', 
+                            gap: '4px', 
+                            cursor: 'pointer', 
+                            fontSize: '0.9rem',
+                            fontWeight: '600',
+                            padding: '0 8px',
+                            marginLeft: '24px'
+                          }}
+                          className="delete-thought-btn"
+                        >
+                          <Trash2 size={16} /> Delete Article
+                        </button>
+                      )}
+                    </div>
                   </div>
                 ))
               )
