@@ -84,7 +84,7 @@ export default function Home() {
       {/* Departments Section */}
       <section id="departments-section" style={{ margin: '60px 0' }}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <h2 style={{ fontSize: '2.2rem', color: 'var(--color-text-light)' }}>👁️ Departments</h2>
+          <h2 style={{ fontSize: '2.2rem', color: 'var(--color-text-light)' }}>Departments</h2>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.98rem', maxWidth: '600px', margin: '0 auto' }}>
             Explore our specialized classical healing departments guided by clinical research and traditional expertise.
           </p>
