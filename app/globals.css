@@ -60,30 +60,41 @@ h1, h2, h3, h4 {
   background: var(--color-primary);
 }
 
-/* App Background Container with Pond Ripples Image */
+/* App Background Container - Hardware Accelerated Layer for Jitter-Free Scroll */
 .app-container {
   min-height: 100vh;
   position: relative;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
   display: flex;
   flex-direction: column;
-  transition: background-image 0.5s ease-in-out;
 }
 
-.app-container.bg-resort {
+.app-container::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  transition: background-image 0.5s ease-in-out;
+  transform: translate3d(0, 0, 0); /* Force GPU rasterization */
+  will-change: background-image;
+}
+
+.app-container.bg-resort::before {
   background-image: 
     radial-gradient(circle at 15% 15%, rgba(255, 255, 240, 0.45) 0%, rgba(255, 255, 255, 0) 60%),
     linear-gradient(rgba(250, 249, 245, 0.25), rgba(250, 249, 245, 0.55)), 
     url('/images/sunethri_bg_resort.jpg');
 }
 
-.app-container.bg-stone {
+.app-container.bg-stone::before {
   background-image: 
-    radial-gradient(circle at 15% 15%, rgba(255, 255, 240, 0.45) 0%, rgba(255, 255, 255, 0) 60%),
-    linear-gradient(rgba(250, 249, 245, 0.25), rgba(250, 249, 245, 0.55)), 
+    linear-gradient(rgba(240, 238, 233, 0.5), rgba(240, 238, 233, 0.75)), 
     url('/images/sunethri_bg_stone.jpg');
 }
 
