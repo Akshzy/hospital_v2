@@ -70,15 +70,19 @@ export default function ResearchSection() {
 
           <div style={{ borderTop: '1px solid rgba(89, 116, 95, 0.1)', paddingTop: '20px' }}>
             <div className="sidebar-links-title">Clinical Projects</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              {filteredPapers.map((paper) => (
-                <div 
-                  key={paper.id} 
-                  className="sidebar-link-item"
-                  onClick={() => scrollToProject(paper.id)}
-                >
-                  {paper.title.replace('Effect of ', '').replace('Clinical Outcomes of ', '')}
-                </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              {filteredPapers.map((paper, index) => (
+                <React.Fragment key={paper.id}>
+                  <div 
+                    className="sidebar-link-item"
+                    onClick={() => scrollToProject(paper.id)}
+                  >
+                    {paper.title.replace('Effect of ', '').replace('Clinical Outcomes of ', '')}
+                  </div>
+                  {index < filteredPapers.length - 1 && (
+                    <div style={{ height: '1px', background: 'rgba(89, 116, 95, 0.08)', margin: '2px 8px' }} />
+                  )}
+                </React.Fragment>
               ))}
             </div>
           </div>
