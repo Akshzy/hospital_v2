@@ -22,8 +22,8 @@ export default function ContactsPage() {
             <MapPin size={22} style={{ color: 'var(--color-primary)', flexShrink: 0, marginTop: '2px' }} />
             <div>
               <h4 style={{ fontSize: '0.95rem', color: 'var(--color-text-light)' }}>Our Location</h4>
-              <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>
-                Sunethri Ayurvedic Road, Wellness Valley, Kerala, Pin - 680562, India
+              <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', lineHeight: '1.5' }}>
+                Trikkur Post Office, Mathikkunnu, Ponnukkara, Trikkur, Thrissur, Kerala - 680306
               </p>
             </div>
           </div>
@@ -32,7 +32,7 @@ export default function ContactsPage() {
             <Phone size={22} style={{ color: 'var(--color-primary)', flexShrink: 0, marginTop: '2px' }} />
             <div>
               <h4 style={{ fontSize: '0.95rem', color: 'var(--color-text-light)' }}>Call Inquiries</h4>
-              <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>+91 487 234 5678 / +91 98765 43210</p>
+              <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>+91 99477 67386 / 099477 67386</p>
             </div>
           </div>
 
