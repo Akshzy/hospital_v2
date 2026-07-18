@@ -32,10 +32,10 @@ export default function ResearchSection() {
         <span style={{ fontSize: '0.85rem', color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: '600', display: 'block', marginBottom: '8px' }}>
           🔬 Clinical Registry & Validation
         </span>
-        <h2 style={{ fontSize: '2.4rem', color: 'var(--color-text-light)', marginBottom: '12px', fontWeight: '700', fontFamily: 'var(--font-heading)' }}>
+        <h2 className="dashboard-title">
           Research & Publications
         </h2>
-        <h3 style={{ fontSize: '1.25rem', color: 'var(--color-primary)', fontStyle: 'italic', marginBottom: '20px', fontWeight: '500' }}>
+        <h3 className="dashboard-subtitle">
           Practice-Based Research That Grows from the Bedside
         </h3>
         

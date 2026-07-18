@@ -157,10 +157,10 @@ export default function BlogPage() {
           <span style={{ fontSize: '0.85rem', color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: '600', display: 'block', marginBottom: '8px' }}>
             ✍️ Administrative Journal
           </span>
-          <h2 style={{ fontSize: '2.4rem', color: 'var(--color-text-light)', marginBottom: '12px', fontWeight: '700', fontFamily: 'var(--font-heading)' }}>
+          <h2 className="dashboard-title">
             Sunethri Blog & Thoughts
           </h2>
-          <h3 style={{ fontSize: '1.25rem', color: 'var(--color-primary)', fontStyle: 'italic', marginBottom: '20px', fontWeight: '500' }}>
+          <h3 className="dashboard-subtitle">
             Clinical Insights and Ayurvedic Reflections by Vaidya M. Prasad
           </h3>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '1.02rem', lineHeight: '1.7', margin: 0 }}>
