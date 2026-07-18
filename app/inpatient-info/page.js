@@ -37,17 +37,17 @@ export default function InpatientInfoPage() {
     <section style={{ maxWidth: '950px', margin: '20px auto 60px auto', padding: '0 20px' }}>
       
       {/* Cohesive Grand Canvas Wrapper */}
-      <div className="glass-panel" style={{ border: '1px solid var(--glass-border)' }}>
+      <div className="glass-panel" style={{ padding: '48px', borderRadius: '28px', border: '1px solid var(--glass-border)' }}>
         
         {/* Header Block */}
         <div style={{ borderBottom: '1px solid rgba(89, 116, 95, 0.15)', paddingBottom: '32px', marginBottom: '40px' }}>
           <span style={{ fontSize: '0.85rem', color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: '600', display: 'block', marginBottom: '8px' }}>
             🏡 Inpatient Guidelines
           </span>
-          <h2 className="dashboard-title">
+          <h2 style={{ fontSize: '2.4rem', color: 'var(--color-text-light)', marginBottom: '12px', fontWeight: '700', fontFamily: 'var(--font-heading)' }}>
             Inpatient Info & Guidelines
           </h2>
-          <h3 className="dashboard-subtitle">
+          <h3 style={{ fontSize: '1.25rem', color: 'var(--color-primary)', fontStyle: 'italic', marginBottom: '20px', fontWeight: '500' }}>
             A Healing Home, Not Just a Hospital Stay
           </h3>
           
@@ -57,7 +57,7 @@ export default function InpatientInfoPage() {
         </div>
 
         {/* Info Layout Split */}
-        <div className="info-split-grid" style={{ marginBottom: '40px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '48px', marginBottom: '40px' }}>
           
           {/* Left Column: What We Offer */}
           <div>
@@ -132,7 +132,7 @@ export default function InpatientInfoPage() {
             We provide dedicated spaces to ensure comfort, play, and reading opportunities for patients and families during their healing journey.
           </p>
 
-          <div className="facilities-grid">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
             
             {/* Facility 1: Playground */}
             <div className="glass-panel" style={{ overflow: 'hidden', padding: 0, border: '1px solid var(--glass-border)', display: 'flex', flexDirection: 'column' }}>
