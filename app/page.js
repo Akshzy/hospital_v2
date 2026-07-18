@@ -3,6 +3,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useBooking } from '@/context/BookingContext';
 import DepartmentsSection from '@/components/DepartmentsSection';
+import ReviewsSection from '@/components/ReviewsSection';
 import { Heart, BookOpen, Home as HomeIcon, Users } from 'lucide-react';
 
 export default function Home() {
@@ -91,6 +92,11 @@ export default function Home() {
           </p>
         </div>
         <DepartmentsSection />
+      </section>
+
+      {/* Google Reviews Section */}
+      <section id="reviews-section" style={{ margin: '80px 0' }}>
+        <ReviewsSection />
       </section>
 
       {/* Support Us / Sunethri Foundation Section */}
