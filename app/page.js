@@ -56,6 +56,26 @@ export default function Home() {
         </div>
       </section>
 
+      {/* About Us Section */}
+      <section className="about-grid">
+        <div className="about-image-wrapper">
+          <img src="/images/sunethri_ashram.jpg" alt="Sunethri Ayurvedashram" />
+        </div>
+        <div className="about-content">
+          <span className="about-badge">🌿 About Us</span>
+          <h2 className="about-heading">Where Healing is Rooted in Truth, Care, and Tradition</h2>
+          <p className="about-text">
+            Sunethri Ayurvedashram and Research Centre (SARC) is a classical Ayurveda healing center founded in 2006 by Vaidya M. Prasad and Vaidya Sheniya Varma. Nestled in the serene village of Mathikkunnu near the ancient Trikkur Mahadeva Cave Temple, Sunethri is more than a hospital — it is a sacred space for transformative living.
+          </p>
+          <p className="about-text">
+            From a humble beginning in a rented space, Sunethri has grown into a full-fledged Ayurvedic ashram offering personalized treatments, immersive inpatient care, and compassionate attention for those in need — especially children with autism, individuals with chronic eye diseases, and patients undergoing palliative care.
+          </p>
+          <p className="about-text">
+            Here, Ayurveda is practiced not as a label, but as a lived experience — rooted in yukti, dravya, and samskara — and guided by a vision of ethical, patient-first healing. Our practice emphasizes lifestyle changes, mind-body balance, sattvic food, music therapy, and spiritual anchoring.
+          </p>
+        </div>
+      </section>
+
       {/* Treatment Cards Carousel */}
       <section id="therapies-section" style={{ margin: '40px 0' }}>
         <div style={{ textAlign: 'center', marginBottom: '10px' }}>
