@@ -244,11 +244,10 @@ export default function BookingModal() {
                     }}
                   >
                     <option value="General Ayurveda">General Ayurveda</option>
-                    <option value="Brahmi Rejuvenation">Brahmi Rejuvenation</option>
-                    <option value="Panchakarma Detox">Panchakarma Detox</option>
-                    <option value="Ashwagandha Vitality">Ashwagandha Vitality</option>
-                    <option value="Ghritha Shirodhara">Ghritha Shirodhara</option>
-                    <option value="Ocular Health (Eye Care)">Ocular Health (Eye Care)</option>
+                    <option value="Ayurvedic Eye Care (Netra Chikitsa)">Ayurvedic Eye Care (Netra Chikitsa)</option>
+                    <option value="Autism & Neurodevelopmental Support">Autism & Neurodevelopmental Support</option>
+                    <option value="Palliative and Chronic Care">Palliative and Chronic Care</option>
+                    <option value="Women’s Health & Pediatric Care">Women’s Health & Pediatric Care</option>
                   </select>
                 </div>
               </div>

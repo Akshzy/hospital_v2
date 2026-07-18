@@ -2,13 +2,13 @@
 import React from 'react';
 import Link from 'next/link';
 import { useBooking } from '@/context/BookingContext';
-import TreatmentCarousel from '@/components/TreatmentCarousel';
+import DepartmentsSection from '@/components/DepartmentsSection';
 
 export default function Home() {
   const { openBooking } = useBooking();
 
-  const scrollToTherapies = () => {
-    const section = document.getElementById('therapies-section');
+  const scrollToDepartments = () => {
+    const section = document.getElementById('departments-section');
     if (section) {
       section.scrollIntoView({ behavior: 'smooth' });
     }
@@ -48,7 +48,7 @@ export default function Home() {
           </button>
           <button 
             className="btn-primary" 
-            onClick={scrollToTherapies}
+            onClick={scrollToDepartments}
             style={{ padding: '12px 30px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
           >
             Explore Now ➜
@@ -81,15 +81,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Treatment Cards Carousel */}
-      <section id="therapies-section" style={{ margin: '40px 0' }}>
-        <div style={{ textAlign: 'center', marginBottom: '10px' }}>
-          <h2 style={{ fontSize: '2rem', color: 'var(--color-text-light)' }}>Specialized Therapies</h2>
-          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>
-            Scroll left or right to discover our traditional herbal healing sessions.
+      {/* Departments Section */}
+      <section id="departments-section" style={{ margin: '60px 0' }}>
+        <div style={{ textAlign: 'center', marginBottom: '24px' }}>
+          <h2 style={{ fontSize: '2.2rem', color: 'var(--color-text-light)' }}>👁️ Departments</h2>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.98rem', maxWidth: '600px', margin: '0 auto' }}>
+            Explore our specialized classical healing departments guided by clinical research and traditional expertise.
           </p>
         </div>
-        <TreatmentCarousel />
+        <DepartmentsSection />
       </section>
     </>
   );
