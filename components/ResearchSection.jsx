@@ -1,6 +1,6 @@
 "use client";
 import React, { useState } from 'react';
-import { BookOpen, FileText, Search } from 'lucide-react';
+import { BookOpen, Search } from 'lucide-react';
 import { researchPapers } from '@/lib/data';
 
 export default function ResearchSection() {
@@ -11,7 +11,8 @@ export default function ResearchSection() {
     const query = searchQuery.toLowerCase();
     return (
       paper.title.toLowerCase().includes(query) ||
-      paper.abstract.toLowerCase().includes(query) ||
+      paper.focus.toLowerCase().includes(query) ||
+      paper.methodology.toLowerCase().includes(query) ||
       paper.tags.some((tag) => tag.toLowerCase().includes(query))
     );
   });
@@ -22,7 +23,7 @@ export default function ResearchSection() {
       {/* Intro Header Section */}
       <div className="glass-panel" style={{ padding: '40px', borderRadius: '24px', marginBottom: '48px', border: '1px solid var(--glass-border)' }}>
         <span style={{ fontSize: '0.85rem', color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: '600', display: 'block', marginBottom: '8px' }}>
-          🔬 Scientific Validation
+          🔬 Clinical Validation
         </span>
         <h2 style={{ fontSize: '2.2rem', color: 'var(--color-text-light)', marginBottom: '8px', fontWeight: '700', fontFamily: 'var(--font-heading)' }}>
           Research & Publications
@@ -31,52 +32,14 @@ export default function ResearchSection() {
           Practice-Based Research That Grows from the Bedside
         </h3>
         
-        <p style={{ color: 'var(--color-text-light)', fontSize: '1.02rem', lineHeight: '1.7', marginBottom: '20px' }}>
-          Sunethri believes in meaningful research rooted in real-life patient care. Our projects include:
-        </p>
-
-        {/* List of active projects with nice custom markers */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '14px', marginBottom: '28px' }}>
-          {[
-            "Effect of Nasya and Head Oiling in Sleep of Palliative Patients",
-            "Gut-Health Protocols for Children with Autism",
-            "Role of Ayurvedic Eye Therapies in Retinal Degeneration",
-            "Ayurvedic Management of Chemotherapy-Related Fatigue",
-            "Clinical Outcomes of SuPrA Protocol in Autism Care"
-          ].map((project, idx) => (
-            <div key={idx} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-              <div style={{ 
-                background: 'rgba(89, 116, 95, 0.12)', 
-                color: 'var(--color-primary)', 
-                borderRadius: '50%', 
-                width: '24px', 
-                height: '24px', 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center',
-                flexShrink: 0,
-                fontSize: '0.8rem',
-                fontWeight: 'bold',
-                marginTop: '2px'
-              }}>
-                ✓
-              </div>
-              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.98rem', lineHeight: '1.5', margin: 0, fontWeight: '500' }}>
-                {project}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Highlighted Footer Callout */}
         <div style={{ 
-          background: 'rgba(89, 116, 95, 0.05)', 
+          background: 'rgba(89, 116, 95, 0.04)', 
           borderLeft: '4px solid var(--color-primary)',
-          padding: '16px 20px', 
-          borderRadius: '0 12px 12px 0'
+          padding: '18px 24px', 
+          borderRadius: '0 16px 16px 0'
         }}>
-          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', lineHeight: '1.6', margin: 0 }}>
-            Many of our therapies are backed by case series, observational studies, and community data. <strong>We welcome collaborative research.</strong>
+          <p style={{ color: 'var(--color-text-light)', fontSize: '1.02rem', lineHeight: '1.75', margin: 0 }}>
+            Sunethri believes in meaningful research rooted in real-life patient care. Many of our therapies are backed by case series, observational studies, and community data. <strong>We welcome collaborative research.</strong>
           </p>
         </div>
       </div>
@@ -96,10 +59,10 @@ export default function ResearchSection() {
       >
         <div>
           <h3 style={{ fontSize: '1.5rem', color: 'var(--color-text-light)', marginBottom: '6px', fontFamily: 'var(--font-heading)' }}>
-            Clinical Publication Search
+            Clinical Registry & Active Projects
           </h3>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.88rem', margin: 0 }}>
-            Search specific peer-reviewed papers and study abstracts.
+            Search specific peer-reviewed papers, clinical trials, and study abstracts.
           </p>
         </div>
         
@@ -108,7 +71,7 @@ export default function ResearchSection() {
           <Search className="search-icon" style={{ left: '14px', top: '13px' }} />
           <input
             type="text"
-            placeholder="Search papers or tags..."
+            placeholder="Search projects or tags..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="search-input"
@@ -123,7 +86,7 @@ export default function ResearchSection() {
 
       {filteredPapers.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '40px', background: 'var(--glass-bg)', borderRadius: '16px', border: '1px solid var(--glass-border)' }}>
-          <p style={{ color: 'var(--color-text-muted)' }}>No publications found matching "{searchQuery}"</p>
+          <p style={{ color: 'var(--color-text-muted)' }}>No research projects found matching "{searchQuery}"</p>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -134,18 +97,18 @@ export default function ResearchSection() {
                 key={paper.id} 
                 className="glass-panel"
                 style={{ 
-                  padding: '24px', 
+                  padding: '28px', 
                   border: isExpanded ? '1px solid var(--color-primary)' : '1px solid var(--glass-border)',
                   transition: 'var(--transition-smooth)'
                 }}
               >
-                <div className="research-card-inner">
+                <div className="research-card-inner" style={{ display: 'flex', gap: '24px', alignItems: 'flex-start' }}>
                   <div 
                     style={{ 
                       background: 'rgba(89, 116, 95, 0.1)', 
-                      color: 'var(--color-accent)', 
-                      padding: '12px', 
-                      borderRadius: '12px',
+                      color: 'var(--color-primary)', 
+                      padding: '14px', 
+                      borderRadius: '16px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -156,21 +119,37 @@ export default function ResearchSection() {
                   </div>
 
                   <div style={{ flex: 1 }}>
-                    <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '8px' }}>
-                      <span style={{ fontSize: '0.8rem', color: 'var(--color-primary)', fontWeight: '600', textTransform: 'uppercase' }}>
-                        {paper.journal} ({paper.year})
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '8px' }}>
+                      <span style={{ fontSize: '0.8rem', color: 'var(--color-primary)', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                        {paper.focus}
+                      </span>
+                      <span style={{ 
+                        fontSize: '0.75rem', 
+                        background: 'rgba(89, 116, 95, 0.08)', 
+                        border: '1px solid rgba(89, 116, 95, 0.15)',
+                        padding: '3px 10px', 
+                        borderRadius: '20px',
+                        color: 'var(--color-primary)',
+                        fontWeight: '600'
+                      }}>
+                        {paper.status}
                       </span>
                     </div>
 
-                    <h3 style={{ fontSize: '1.25rem', marginBottom: '6px', color: 'var(--color-text-light)' }}>
+                    <h3 style={{ fontSize: '1.4rem', marginBottom: '12px', color: 'var(--color-text-light)', fontWeight: '600', fontFamily: 'var(--font-heading)' }}>
                       {paper.title}
                     </h3>
                     
-                    <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '12px', fontWeight: '500' }}>
-                      Authors: {paper.authors}
-                    </p>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '6px', marginBottom: '16px', fontSize: '0.9rem' }}>
+                      <p style={{ color: 'var(--color-text-muted)', margin: 0 }}>
+                        <strong style={{ color: 'var(--color-text-light)' }}>Investigators:</strong> {paper.investigators}
+                      </p>
+                      <p style={{ color: 'var(--color-text-muted)', margin: 0 }}>
+                        <strong style={{ color: 'var(--color-text-light)' }}>Methodology:</strong> {paper.methodology}
+                      </p>
+                    </div>
 
-                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '16px' }}>
+                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '20px' }}>
                       {paper.tags.map((tag, idx) => (
                         <span 
                           key={idx} 
@@ -191,20 +170,20 @@ export default function ResearchSection() {
                     {isExpanded ? (
                       <div 
                         style={{ 
-                          marginTop: '16px', 
-                          paddingTop: '16px', 
+                          marginTop: '20px', 
+                          paddingTop: '20px', 
                           borderTop: '1px solid rgba(255,255,255,0.1)',
                           animation: 'fadeIn 0.3s ease'
                         }}
                       >
-                        <h4 style={{ fontSize: '0.95rem', color: 'var(--color-text-light)', marginBottom: '8px' }}>Study Abstract</h4>
-                        <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', lineHeight: '1.6' }}>
+                        <h4 style={{ fontSize: '0.95rem', color: 'var(--color-text-light)', marginBottom: '8px', fontWeight: '600' }}>Study Abstract</h4>
+                        <p style={{ fontSize: '0.92rem', color: 'var(--color-text-muted)', lineHeight: '1.7' }}>
                           {paper.abstract}
                         </p>
                         <button 
                           className="btn-more" 
                           onClick={() => setExpandedPaper(null)}
-                          style={{ marginTop: '16px', padding: '6px 16px', fontSize: '0.8rem' }}
+                          style={{ marginTop: '20px', padding: '8px 20px', fontSize: '0.85rem' }}
                         >
                           Collapse Abstract
                         </button>
@@ -213,9 +192,9 @@ export default function ResearchSection() {
                       <button 
                         className="btn-more" 
                         onClick={() => setExpandedPaper(paper.id)}
-                        style={{ padding: '6px 16px', fontSize: '0.8rem' }}
+                        style={{ padding: '8px 20px', fontSize: '0.85rem' }}
                       >
-                        View Abstract & Details
+                        View Study Abstract
                       </button>
                     )}
                   </div>
