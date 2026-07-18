@@ -1194,3 +1194,7 @@ h1, h2, h3, h4 {
     opacity: 0.5;
   }
 }
+
+.facility-img:hover {
+  transform: scale(1.05);
+}

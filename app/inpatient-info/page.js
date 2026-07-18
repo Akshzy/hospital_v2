@@ -123,6 +123,66 @@ export default function InpatientInfoPage() {
 
         </div>
 
+        {/* Campus Facilities & Play Areas Section */}
+        <div style={{ borderTop: '1px solid rgba(89, 116, 95, 0.15)', paddingTop: '40px', marginTop: '40px' }}>
+          <h3 style={{ fontSize: '1.4rem', color: 'var(--color-text-light)', marginBottom: '8px', fontFamily: 'var(--font-heading)', fontWeight: '600' }}>
+            Campus Facilities & Play Areas
+          </h3>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.92rem', marginBottom: '28px' }}>
+            We provide dedicated spaces to ensure comfort, play, and reading opportunities for patients and families during their healing journey.
+          </p>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
+            
+            {/* Facility 1: Playground */}
+            <div className="glass-panel" style={{ overflow: 'hidden', padding: 0, border: '1px solid var(--glass-border)', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ position: 'relative', height: '240px', overflow: 'hidden' }}>
+                <img 
+                  src="/images/children_playground.jpg" 
+                  alt="Children Play Park" 
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }}
+                  className="facility-img"
+                />
+              </div>
+              <div style={{ padding: '20px' }}>
+                <h4 style={{ fontSize: '1.1rem', color: 'var(--color-text-light)', marginBottom: '6px', fontWeight: '600' }}>
+                  Children's Play Park
+                </h4>
+                <p style={{ fontSize: '0.85rem', color: 'var(--color-primary)', fontWeight: '600', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Outdoor Recreation (Under 12)
+                </p>
+                <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', lineHeight: '1.5', margin: 0 }}>
+                  A playground model small park designed for children below 12 years of age, offering a safe, open-air environment surrounded by natural greenery to support sensory integration and physical play.
+                </p>
+              </div>
+            </div>
+
+            {/* Facility 2: Indoor Library & Play Area */}
+            <div className="glass-panel" style={{ overflow: 'hidden', padding: 0, border: '1px solid var(--glass-border)', display: 'flex', flexDirection: 'column' }}>
+              <div style={{ position: 'relative', height: '240px', overflow: 'hidden' }}>
+                <img 
+                  src="/images/play_area_library.jpg" 
+                  alt="Indoor Play Area and Library" 
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }}
+                  className="facility-img"
+                />
+              </div>
+              <div style={{ padding: '20px' }}>
+                <h4 style={{ fontSize: '1.1rem', color: 'var(--color-text-light)', marginBottom: '6px', fontWeight: '600' }}>
+                  Indoor Play Area & Library
+                </h4>
+                <p style={{ fontSize: '0.85rem', color: 'var(--color-primary)', fontWeight: '600', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  Recreational Library & Lounge
+                </p>
+                <p style={{ fontSize: '0.88rem', color: 'var(--color-text-muted)', lineHeight: '1.5', margin: 0 }}>
+                  A quiet indoor play area equipped with a small, curated library of reading materials for patients and caregivers to relax and read.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
         {/* CTA Inpatient Booking */}
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '48px', borderTop: '1px solid rgba(89, 116, 95, 0.15)', paddingTop: '40px' }}>
           <button 
