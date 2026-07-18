@@ -38,8 +38,7 @@ export default function ThemeWrapper({ children }) {
           zIndex: 5
         }}>
           <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
-            © {new Date().getFullYear()} Sunethri Ayurvedic Treatment & Research Center. All rights reserved. 
-            Bridging ancient sciences with modern evidence-based clinical medicine.
+            © {new Date().getFullYear()} Sunethri Ayurvedic Treatment & Research Center. All rights reserved.
           </p>
         </footer>
 
