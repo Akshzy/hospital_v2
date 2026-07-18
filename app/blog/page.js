@@ -172,7 +172,7 @@ export default function BlogPage() {
       {/* Mode A: Detailed Read View */}
       {readingPost ? (
         <div style={{ animation: 'fadeIn 0.3s ease' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px', marginBottom: '32px' }}>
+          <div style={{ display: 'flex', justifyContext: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px', marginBottom: '32px' }}>
             <button 
               onClick={() => setReadingPost(null)}
               style={{ 
@@ -395,98 +395,161 @@ export default function BlogPage() {
           <div className="research-feed">
             {isAdmin ? (
               /* Administrative Writer Portal */
-              <div className="glass-panel" style={{ padding: '32px', borderRadius: '20px', border: '1px solid var(--glass-border)' }}>
-                <h3 style={{ fontSize: '1.4rem', color: 'var(--color-text-light)', marginBottom: '4px', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <PenTool size={20} className="text-primary" /> Publish Administrative Thought
-                </h3>
-                <p style={{ color: 'var(--color-text-muted)', fontSize: '0.88rem', marginBottom: '24px' }}>
-                  Write and distribute reflections, clinical insights, or official updates to visitors.
-                </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+                <div className="glass-panel" style={{ padding: '32px', borderRadius: '20px', border: '1px solid var(--glass-border)' }}>
+                  <h3 style={{ fontSize: '1.4rem', color: 'var(--color-text-light)', marginBottom: '4px', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <PenTool size={20} className="text-primary" /> Publish Administrative Thought
+                  </h3>
+                  <p style={{ color: 'var(--color-text-muted)', fontSize: '0.88rem', marginBottom: '24px' }}>
+                    Write and distribute reflections, clinical insights, or official updates to visitors.
+                  </p>
 
-                {publishStatus === 'success' && (
-                  <div style={{ background: 'rgba(89, 116, 95, 0.12)', border: '1px solid var(--color-primary)', color: 'var(--color-primary)', padding: '14px', borderRadius: '12px', marginBottom: '20px', fontSize: '0.9rem' }}>
-                    ✔ Blog entry published successfully and visible to visitors.
-                  </div>
-                )}
-                {publishStatus === 'error' && (
-                  <div style={{ background: 'rgba(255, 107, 107, 0.15)', border: '1px solid #ff6b6b', color: '#ff6b6b', padding: '14px', borderRadius: '12px', marginBottom: '20px', fontSize: '0.9rem' }}>
-                    ✖ Publication failed. Please check form validation and server connectivity.
-                  </div>
-                )}
-
-                <form onSubmit={handlePublish} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                  <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px', fontWeight: '600' }}>Article Title</label>
-                    <input 
-                      type="text" 
-                      placeholder="e.g., Clinical Experience in Panchakarma Stays"
-                      value={newPost.title}
-                      onChange={(e) => setNewPost(prev => ({ ...prev, title: e.target.value }))}
-                      style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--glass-border)', background: 'rgba(244, 241, 233, 0.85)', color: 'var(--color-text-light)', fontSize: '0.95rem', outline: 'none' }}
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px', fontWeight: '600' }}>Subheading / Short Excerpt</label>
-                    <input 
-                      type="text" 
-                      placeholder="e.g., Formulating clinical observations based on 100 observational cases"
-                      value={newPost.subheading}
-                      onChange={(e) => setNewPost(prev => ({ ...prev, subheading: e.target.value }))}
-                      style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--glass-border)', background: 'rgba(244, 241, 233, 0.85)', color: 'var(--color-text-light)', fontSize: '0.95rem', outline: 'none' }}
-                      required
-                    />
-                  </div>
-
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
-                    <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px', fontWeight: '600' }}>Category</label>
-                      <select 
-                        value={newPost.category}
-                        onChange={(e) => setNewPost(prev => ({ ...prev, category: e.target.value }))}
-                        style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--glass-border)', background: 'rgba(244, 241, 233, 0.85)', color: 'var(--color-text-light)', fontSize: '0.95rem', outline: 'none', height: '45px' }}
-                      >
-                        <option value="Clinical Wisdom">Clinical Wisdom</option>
-                        <option value="Autism Insights">Autism Insights</option>
-                        <option value="Ophthalmic Care">Ophthalmic Care</option>
-                        <option value="Ashram Reflections">Ashram Reflections</option>
-                      </select>
+                  {publishStatus === 'success' && (
+                    <div style={{ background: 'rgba(89, 116, 95, 0.12)', border: '1px solid var(--color-primary)', color: 'var(--color-primary)', padding: '14px', borderRadius: '12px', marginBottom: '20px', fontSize: '0.9rem' }}>
+                      ✔ Blog entry published successfully and visible to visitors.
                     </div>
-                  </div>
+                  )}
+                  {publishStatus === 'error' && (
+                    <div style={{ background: 'rgba(255, 107, 107, 0.15)', border: '1px solid #ff6b6b', color: '#ff6b6b', padding: '14px', borderRadius: '12px', marginBottom: '20px', fontSize: '0.9rem' }}>
+                      ✖ Publication failed. Please check form validation and server connectivity.
+                    </div>
+                  )}
 
-                  <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px', fontWeight: '600' }}>Article Content</label>
-                    <textarea 
-                      placeholder="Write your clinical notes or reflections here..."
-                      value={newPost.content}
-                      onChange={(e) => setNewPost(prev => ({ ...prev, content: e.target.value }))}
-                      rows="12"
-                      style={{ width: '100%', padding: '14px 16px', borderRadius: '8px', border: '1px solid var(--glass-border)', background: 'rgba(244, 241, 233, 0.85)', color: 'var(--color-text-light)', fontSize: '0.95rem', outline: 'none', resize: 'vertical', lineHeight: '1.6' }}
-                      required
-                    />
-                  </div>
+                  <form onSubmit={handlePublish} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px', fontWeight: '600' }}>Article Title</label>
+                      <input 
+                        type="text" 
+                        placeholder="e.g., Clinical Experience in Panchakarma Stays"
+                        value={newPost.title}
+                        onChange={(e) => setNewPost(prev => ({ ...prev, title: e.target.value }))}
+                        style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--glass-border)', background: 'rgba(244, 241, 233, 0.85)', color: 'var(--color-text-light)', fontSize: '0.95rem', outline: 'none' }}
+                        required
+                      />
+                    </div>
 
-                  <div style={{ display: 'flex', gap: '12px', marginTop: '10px' }}>
-                    <button 
-                      type="submit" 
-                      className="btn-primary" 
-                      style={{ flex: 1, padding: '12px 0', fontSize: '0.95rem' }}
-                      disabled={loading}
-                    >
-                      {loading ? 'Publishing...' : 'Publish Thought'}
-                    </button>
-                    <button 
-                      type="button" 
-                      onClick={() => handleAdminLogout()}
-                      className="btn-more" 
-                      style={{ flex: 1, padding: '12px 0', fontSize: '0.95rem' }}
-                      disabled={loading}
-                    >
-                      Lock Dashboard
-                    </button>
-                  </div>
-                </form>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px', fontWeight: '600' }}>Subheading / Short Excerpt</label>
+                      <input 
+                        type="text" 
+                        placeholder="e.g., Formulating clinical observations based on 100 observational cases"
+                        value={newPost.subheading}
+                        onChange={(e) => setNewPost(prev => ({ ...prev, subheading: e.target.value }))}
+                        style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--glass-border)', background: 'rgba(244, 241, 233, 0.85)', color: 'var(--color-text-light)', fontSize: '0.95rem', outline: 'none' }}
+                        required
+                      />
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px', fontWeight: '600' }}>Category</label>
+                        <select 
+                          value={newPost.category}
+                          onChange={(e) => setNewPost(prev => ({ ...prev, category: e.target.value }))}
+                          style={{ width: '100%', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--glass-border)', background: 'rgba(244, 241, 233, 0.85)', color: 'var(--color-text-light)', fontSize: '0.95rem', outline: 'none', height: '45px' }}
+                        >
+                          <option value="Clinical Wisdom">Clinical Wisdom</option>
+                          <option value="Autism Insights">Autism Insights</option>
+                          <option value="Ophthalmic Care">Ophthalmic Care</option>
+                          <option value="Ashram Reflections">Ashram Reflections</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px', fontWeight: '600' }}>Article Content</label>
+                      <textarea 
+                        placeholder="Write your clinical notes or reflections here..."
+                        value={newPost.content}
+                        onChange={(e) => setNewPost(prev => ({ ...prev, content: e.target.value }))}
+                        rows="12"
+                        style={{ width: '100%', padding: '14px 16px', borderRadius: '8px', border: '1px solid var(--glass-border)', background: 'rgba(244, 241, 233, 0.85)', color: 'var(--color-text-light)', fontSize: '0.95rem', outline: 'none', resize: 'vertical', lineHeight: '1.6' }}
+                        required
+                      />
+                    </div>
+
+                    <div style={{ display: 'flex', gap: '12px', marginTop: '10px' }}>
+                      <button 
+                        type="submit" 
+                        className="btn-primary" 
+                        style={{ flex: 1, padding: '12px 0', fontSize: '0.95rem' }}
+                        disabled={loading}
+                      >
+                        {loading ? 'Publishing...' : 'Publish Thought'}
+                      </button>
+                      <button 
+                        type="button" 
+                        onClick={() => handleAdminLogout()}
+                        className="btn-more" 
+                        style={{ flex: 1, padding: '12px 0', fontSize: '0.95rem' }}
+                        disabled={loading}
+                      >
+                        Lock Dashboard
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+                {/* Direct Blog Management list inside the Admin Page */}
+                <div className="glass-panel" style={{ padding: '32px', borderRadius: '20px', border: '1px solid var(--glass-border)' }}>
+                  <h3 style={{ fontSize: '1.25rem', color: 'var(--color-text-light)', marginBottom: '6px', fontWeight: '600' }}>
+                    Manage Published Articles
+                  </h3>
+                  <p style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem', marginBottom: '20px' }}>
+                    Quickly delete previously published thoughts from the registry.
+                  </p>
+                  
+                  {posts.length === 0 ? (
+                    <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', textAlign: 'center', margin: '20px 0' }}>No articles published yet.</p>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                      {posts.map((post) => (
+                        <div 
+                          key={post.id} 
+                          style={{ 
+                            display: 'flex', 
+                            justifyContent: 'space-between', 
+                            alignItems: 'center', 
+                            padding: '14px 18px', 
+                            background: 'rgba(255, 255, 255, 0.02)', 
+                            borderRadius: '12px',
+                            border: '1px solid rgba(255, 255, 255, 0.04)',
+                            gap: '16px'
+                          }}
+                        >
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', overflow: 'hidden' }}>
+                            <span style={{ fontSize: '0.95rem', color: 'var(--color-text-light)', fontWeight: '600', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              {post.title}
+                            </span>
+                            <span style={{ fontSize: '0.75rem', color: 'var(--color-primary)', fontWeight: '500' }}>
+                              {post.category} • {post.date}
+                            </span>
+                          </div>
+                          
+                          <button 
+                            onClick={() => handleDeletePost(post.id)}
+                            style={{ 
+                              background: 'rgba(255, 107, 107, 0.08)', 
+                              border: '1px solid rgba(255, 107, 107, 0.15)', 
+                              borderRadius: '8px', 
+                              color: '#ff6b6b', 
+                              padding: '6px 12px', 
+                              cursor: 'pointer', 
+                              fontSize: '0.8rem', 
+                              fontWeight: '600',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '6px',
+                              flexShrink: 0
+                            }}
+                          >
+                            <Trash2 size={14} /> Delete
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             ) : (
               /* Blog Feed List */
