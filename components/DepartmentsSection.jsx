@@ -2,6 +2,7 @@
 import React from 'react';
 import { Eye, Brain, Heart, Baby, ArrowRight } from 'lucide-react';
 import { useBooking } from '@/context/BookingContext';
+import ExpandableText from '@/components/ExpandableText';
 
 const departments = [
   {
@@ -48,7 +49,9 @@ export default function DepartmentsSection() {
             </div>
             <span className="dept-subtitle">{dept.subtitle}</span>
             <h3 className="dept-title">{dept.title}</h3>
-            <p className="dept-desc">{dept.desc}</p>
+            <ExpandableText maxLines={3} style={{ marginBottom: '24px' }}>
+              <p className="dept-desc" style={{ marginBottom: 0 }}>{dept.desc}</p>
+            </ExpandableText>
             <button
               className="btn-primary"
               style={{ 

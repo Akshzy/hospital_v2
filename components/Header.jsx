@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useBooking } from '@/context/BookingContext';
@@ -9,6 +9,18 @@ export default function Header() {
   const pathname = usePathname();
   const { openBooking } = useBooking();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Prevent body scrolling when mobile navigation drawer is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
 
   // Helper to determine if link is active
   const isActive = (path) => {

@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useRef } from 'react';
 import { Search, BookOpen, ExternalLink } from 'lucide-react';
+import ExpandableText from '@/components/ExpandableText';
 import { researchPapers } from '@/lib/data';
 
 export default function ResearchSection() {
@@ -114,9 +115,11 @@ export default function ResearchSection() {
                   Methodology: {paper.methodology}
                 </p>
 
-                <p className="research-project-abstract">
-                  {paper.abstract}
-                </p>
+                <ExpandableText maxLines={3} style={{ marginBottom: '16px' }}>
+                  <p className="research-project-abstract" style={{ marginBottom: 0 }}>
+                    {paper.abstract}
+                  </p>
+                </ExpandableText>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>

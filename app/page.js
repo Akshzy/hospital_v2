@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useBooking } from '@/context/BookingContext';
 import DepartmentsSection from '@/components/DepartmentsSection';
 import ReviewsSection from '@/components/ReviewsSection';
+import ExpandableText from '@/components/ExpandableText';
 import { Heart, BookOpen, Home as HomeIcon, Users } from 'lucide-react';
 
 export default function Home() {
@@ -71,15 +72,17 @@ export default function Home() {
         <div className="about-content">
           <h2 className="about-title">🌿 About Us</h2>
           <h3 className="about-subheading">Where Healing is Rooted in Truth, Care, and Tradition</h3>
-          <p className="about-text">
-            Sunethri Ayurvedashram and Research Centre (SARC) is a classical Ayurveda healing center founded in 2006 by Vaidya M. Prasad and Vaidya Sheniya Varma. Nestled in the serene village of Mathikkunnu near the ancient Trikkur Mahadeva Cave Temple, Sunethri is more than a hospital — it is a sacred space for transformative living.
-          </p>
-          <p className="about-text">
-            From a humble beginning in a rented space, Sunethri has grown into a full-fledged Ayurvedic ashram offering personalized treatments, immersive inpatient care, and compassionate attention for those in need — especially children with autism, individuals with chronic eye diseases, and patients undergoing palliative care.
-          </p>
-          <p className="about-text">
-            Here, Ayurveda is practiced not as a label, but as a lived experience — rooted in yukti, dravya, and samskara — and guided by a vision of ethical, patient-first healing. Our practice emphasizes lifestyle changes, mind-body balance, sattvic food, music therapy, and spiritual anchoring.
-          </p>
+          <ExpandableText maxLines={6}>
+            <p className="about-text" style={{ marginBottom: '12px' }}>
+              Sunethri Ayurvedashram and Research Centre (SARC) is a classical Ayurveda healing center founded in 2006 by Vaidya M. Prasad and Vaidya Sheniya Varma. Nestled in the serene village of Mathikkunnu near the ancient Trikkur Mahadeva Cave Temple, Sunethri is more than a hospital — it is a sacred space for transformative living.
+            </p>
+            <p className="about-text" style={{ marginBottom: '12px' }}>
+              From a humble beginning in a rented space, Sunethri has grown into a full-fledged Ayurvedic ashram offering personalized treatments, immersive inpatient care, and compassionate attention for those in need — especially children with autism, individuals with chronic eye diseases, and patients undergoing palliative care.
+            </p>
+            <p className="about-text" style={{ marginBottom: 0 }}>
+              Here, Ayurveda is practiced not as a label, but as a lived experience — rooted in yukti, dravya, and samskara — and guided by a vision of ethical, patient-first healing. Our practice emphasizes lifestyle changes, mind-body balance, sattvic food, music therapy, and spiritual anchoring.
+            </p>
+          </ExpandableText>
         </div>
       </section>
 

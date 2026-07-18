@@ -1440,3 +1440,49 @@ h1, h2, h3, h4 {
   margin-top: auto;
 }
 
+/* ==========================================================================
+   Expandable Text Clamping (Desktop Default: Fully visible, hidden toggler)
+   ========================================================================== */
+.expand-text-toggle-btn {
+  display: none !important;
+}
+
+.expandable-text-content {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+}
+
+.mobile-text-fade-overlay {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  /* On mobile/tablet, clamp the text block and show toggler controls */
+  .expand-text-toggle-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .expandable-text-content {
+    display: -webkit-box !important;
+    overflow: hidden !important;
+  }
+
+  .mobile-text-fade-overlay {
+    display: block !important;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    background: linear-gradient(to top, rgba(250, 249, 245, 0.96), rgba(250, 249, 245, 0));
+    pointer-events: none;
+  }
+  
+  .expandable-text-container {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
