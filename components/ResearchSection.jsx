@@ -18,6 +18,70 @@ export default function ResearchSection() {
 
   return (
     <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 20px 60px 20px' }}>
+      
+      {/* Intro Header Section */}
+      <div className="glass-panel" style={{ padding: '40px', borderRadius: '24px', marginBottom: '48px', border: '1px solid var(--glass-border)' }}>
+        <span style={{ fontSize: '0.85rem', color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: '600', display: 'block', marginBottom: '8px' }}>
+          🔬 Scientific Validation
+        </span>
+        <h2 style={{ fontSize: '2.2rem', color: 'var(--color-text-light)', marginBottom: '8px', fontWeight: '700', fontFamily: 'var(--font-heading)' }}>
+          Research & Publications
+        </h2>
+        <h3 style={{ fontSize: '1.25rem', color: 'var(--color-primary)', fontStyle: 'italic', marginBottom: '24px', fontWeight: '500' }}>
+          Practice-Based Research That Grows from the Bedside
+        </h3>
+        
+        <p style={{ color: 'var(--color-text-light)', fontSize: '1.02rem', lineHeight: '1.7', marginBottom: '20px' }}>
+          Sunethri believes in meaningful research rooted in real-life patient care. Our projects include:
+        </p>
+
+        {/* List of active projects with nice custom markers */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '14px', marginBottom: '28px' }}>
+          {[
+            "Effect of Nasya and Head Oiling in Sleep of Palliative Patients",
+            "Gut-Health Protocols for Children with Autism",
+            "Role of Ayurvedic Eye Therapies in Retinal Degeneration",
+            "Ayurvedic Management of Chemotherapy-Related Fatigue",
+            "Clinical Outcomes of SuPrA Protocol in Autism Care"
+          ].map((project, idx) => (
+            <div key={idx} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+              <div style={{ 
+                background: 'rgba(89, 116, 95, 0.12)', 
+                color: 'var(--color-primary)', 
+                borderRadius: '50%', 
+                width: '24px', 
+                height: '24px', 
+                display: 'flex', 
+                alignItems: 'center', 
+                justifyContent: 'center',
+                flexShrink: 0,
+                fontSize: '0.8rem',
+                fontWeight: 'bold',
+                marginTop: '2px'
+              }}>
+                ✓
+              </div>
+              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.98rem', lineHeight: '1.5', margin: 0, fontWeight: '500' }}>
+                {project}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Highlighted Footer Callout */}
+        <div style={{ 
+          background: 'rgba(89, 116, 95, 0.05)', 
+          borderLeft: '4px solid var(--color-primary)',
+          padding: '16px 20px', 
+          borderRadius: '0 12px 12px 0'
+        }}>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', lineHeight: '1.6', margin: 0 }}>
+            Many of our therapies are backed by case series, observational studies, and community data. <strong>We welcome collaborative research.</strong>
+          </p>
+        </div>
+      </div>
+
+      {/* Interactive Publication Archives */}
       <div 
         style={{ 
           display: 'flex', 
@@ -25,15 +89,17 @@ export default function ResearchSection() {
           alignItems: 'center', 
           flexWrap: 'wrap',
           gap: '20px',
-          marginBottom: '32px'
+          marginBottom: '32px',
+          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+          paddingTop: '32px'
         }}
       >
         <div>
-          <h2 style={{ fontSize: '2.2rem', color: 'var(--color-text-light)', marginBottom: '8px' }}>
-            Research & Clinical Archives
-          </h2>
-          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem' }}>
-            Bridging age-old Ayurvedic wisdom with modern evidence-based clinical studies.
+          <h3 style={{ fontSize: '1.5rem', color: 'var(--color-text-light)', marginBottom: '6px', fontFamily: 'var(--font-heading)' }}>
+            Clinical Publication Search
+          </h3>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.88rem', margin: 0 }}>
+            Search specific peer-reviewed papers and study abstracts.
           </p>
         </div>
         
@@ -42,7 +108,7 @@ export default function ResearchSection() {
           <Search className="search-icon" style={{ left: '14px', top: '13px' }} />
           <input
             type="text"
-            placeholder="Search papers, herbs or tags..."
+            placeholder="Search papers or tags..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="search-input"
