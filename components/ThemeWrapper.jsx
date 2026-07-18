@@ -9,7 +9,7 @@ export default function ThemeWrapper({ children }) {
   const pathname = usePathname();
 
   // Determine background styling class
-  const isStoneBg = ['/research', '/contacts'].some(path => pathname === path || pathname.startsWith(path + '/'));
+  const isStoneBg = ['/research', '/contacts', '/blog'].some(path => pathname === path || pathname.startsWith(path + '/'));
   const bgClass = isStoneBg ? 'bg-stone' : 'bg-resort';
 
   return (

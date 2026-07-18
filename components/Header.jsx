@@ -35,6 +35,9 @@ export default function Header() {
         <Link href="/inpatient-info" className={`glass-nav-item ${isActive('/inpatient-info') ? 'active' : ''}`}>
           Inpatient Info
         </Link>
+        <Link href="/blog" className={`glass-nav-item ${isActive('/blog') ? 'active' : ''}`}>
+          Blog
+        </Link>
         <Link href="/contacts" className={`glass-nav-item ${isActive('/contacts') ? 'active' : ''}`}>
           Contacts
         </Link>
