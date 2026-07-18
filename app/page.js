@@ -20,11 +20,11 @@ export default function Home() {
     <>
       {/* Welcome / Hero Banner */}
       <section className="hero">
-        <span style={{ 
-          fontSize: '0.85rem', 
-          color: 'var(--color-accent)', 
-          background: 'rgba(0, 174, 239, 0.08)', 
-          padding: '6px 16px', 
+        <span style={{
+          fontSize: '0.85rem',
+          color: 'var(--color-accent)',
+          background: 'rgba(0, 174, 239, 0.08)',
+          padding: '6px 16px',
           borderRadius: '20px',
           border: '1px solid rgba(0, 174, 239, 0.15)',
           display: 'inline-flex',
@@ -33,23 +33,23 @@ export default function Home() {
           marginBottom: '16px',
           fontWeight: '600'
         }}>
-          🌲 Ayurvedic Treatment & Research Center
+          Ayurvedic Treatment & Research Center
         </span>
         <h2>Healing in Harmony with Nature</h2>
         <p>
-          Sunethri blends time-tested Ayurvedic remedies with advanced scientific clinical research. 
+          Sunethri blends time-tested Ayurvedic remedies with advanced scientific clinical research.
           Experience customized panchakarma detox, cognitive therapies, and holistic healing.
         </p>
         <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
-          <button 
-            className="btn-primary" 
+          <button
+            className="btn-primary"
             onClick={() => openBooking()}
             id="btn-hero-book"
           >
             Book Appointment
           </button>
-          <button 
-            className="btn-primary" 
+          <button
+            className="btn-primary"
             onClick={scrollToDepartments}
             style={{ padding: '12px 30px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
           >
@@ -103,7 +103,7 @@ export default function Home() {
       <section id="support-section" style={{ margin: '80px 0 40px 0' }}>
         <div className="glass-panel" style={{ padding: '40px', borderRadius: '24px', border: '1px solid var(--glass-border)' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '40px' }}>
-            
+
             {/* Left Side Info */}
             <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <span style={{ fontSize: '0.85rem', color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: '600', display: 'block', marginBottom: '8px' }}>
@@ -118,11 +118,11 @@ export default function Home() {
               <p style={{ color: 'var(--color-text-muted)', fontSize: '0.98rem', lineHeight: '1.7', marginBottom: '24px' }}>
                 Sunethri Foundation enables us to extend treatment for those who can’t afford it — especially children with special needs and palliative care patients.
               </p>
-              
-              <div style={{ 
-                background: 'rgba(89, 116, 95, 0.05)', 
+
+              <div style={{
+                background: 'rgba(89, 116, 95, 0.05)',
                 borderLeft: '4px solid var(--color-primary)',
-                padding: '14px 20px', 
+                padding: '14px 20px',
                 borderRadius: '0 12px 12px 0'
               }}>
                 <p style={{ color: 'var(--color-text-light)', fontSize: '0.92rem', margin: 0, fontWeight: '500' }}>
@@ -145,23 +145,23 @@ export default function Home() {
                 ].map((item, idx) => {
                   const IconComp = item.icon;
                   return (
-                    <div key={idx} style={{ 
-                      display: 'flex', 
-                      gap: '14px', 
-                      alignItems: 'center', 
-                      padding: '16px', 
-                      background: 'rgba(255, 255, 255, 0.02)', 
+                    <div key={idx} style={{
+                      display: 'flex',
+                      gap: '14px',
+                      alignItems: 'center',
+                      padding: '16px',
+                      background: 'rgba(255, 255, 255, 0.02)',
                       borderRadius: '12px',
-                      border: '1px solid rgba(255,255,255,0.04)' 
+                      border: '1px solid rgba(255,255,255,0.04)'
                     }}>
-                      <div style={{ 
-                        background: 'rgba(89, 116, 95, 0.1)', 
-                        color: 'var(--color-primary)', 
-                        borderRadius: '50%', 
-                        width: '32px', 
-                        height: '32px', 
-                        display: 'flex', 
-                        alignItems: 'center', 
+                      <div style={{
+                        background: 'rgba(89, 116, 95, 0.1)',
+                        color: 'var(--color-primary)',
+                        borderRadius: '50%',
+                        width: '32px',
+                        height: '32px',
+                        display: 'flex',
+                        alignItems: 'center',
                         justifyContent: 'center',
                         flexShrink: 0
                       }}>
@@ -174,9 +174,9 @@ export default function Home() {
                   );
                 })}
               </div>
-              
-              <button 
-                className="btn-primary" 
+
+              <button
+                className="btn-primary"
                 onClick={() => openBooking('Support & Foundation Inquiry')}
                 style={{ width: '100%', marginTop: '24px', padding: '12px 0', fontSize: '0.95rem' }}
               >

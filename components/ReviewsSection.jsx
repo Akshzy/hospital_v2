@@ -55,14 +55,14 @@ export default function ReviewsSection() {
           borderRadius: '16px' 
         }}>
           <div style={{ fontSize: '1.4rem', fontWeight: '700', color: 'var(--color-text-light)', lineHeight: '1' }}>
-            4.9
+            4.8
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
             <div style={{ display: 'flex', color: '#ffb300' }}>
               {[...Array(5)].map((_, i) => <Star key={i} size={13} fill="#ffb300" stroke="none" />)}
             </div>
             <span style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', fontWeight: '600' }}>
-              Based on 350+ Google Reviews
+              Based on 72 Google Reviews
             </span>
           </div>
         </div>
