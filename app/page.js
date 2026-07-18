@@ -3,6 +3,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useBooking } from '@/context/BookingContext';
 import DepartmentsSection from '@/components/DepartmentsSection';
+import { Heart, BookOpen, Home as HomeIcon, Users } from 'lucide-react';
 
 export default function Home() {
   const { openBooking } = useBooking();
@@ -90,6 +91,95 @@ export default function Home() {
           </p>
         </div>
         <DepartmentsSection />
+      </section>
+
+      {/* Support Us / Sunethri Foundation Section */}
+      <section id="support-section" style={{ margin: '80px 0 40px 0' }}>
+        <div className="glass-panel" style={{ padding: '40px', borderRadius: '24px', border: '1px solid var(--glass-border)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '40px' }}>
+            
+            {/* Left Side Info */}
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+              <span style={{ fontSize: '0.85rem', color: 'var(--color-primary)', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: '600', display: 'block', marginBottom: '8px' }}>
+                Sunethri Foundation
+              </span>
+              <h2 style={{ fontSize: '2.2rem', color: 'var(--color-text-light)', marginBottom: '8px', fontWeight: '700', fontFamily: 'var(--font-heading)' }}>
+                Support Our Mission
+              </h2>
+              <h3 style={{ fontSize: '1.2rem', color: 'var(--color-primary)', fontStyle: 'italic', marginBottom: '20px', fontWeight: '500', lineHeight: '1.4' }}>
+                Join Hands in Healing. Your Support Changes Lives.
+              </h3>
+              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.98rem', lineHeight: '1.7', marginBottom: '24px' }}>
+                Sunethri Foundation enables us to extend treatment for those who can’t afford it — especially children with special needs and palliative care patients.
+              </p>
+              
+              <div style={{ 
+                background: 'rgba(89, 116, 95, 0.05)', 
+                borderLeft: '4px solid var(--color-primary)',
+                padding: '14px 20px', 
+                borderRadius: '0 12px 12px 0'
+              }}>
+                <p style={{ color: 'var(--color-text-light)', fontSize: '0.92rem', margin: 0, fontWeight: '500' }}>
+                  All donations are eligible for tax exemption under Section 80G.
+                </p>
+              </div>
+            </div>
+
+            {/* Right Side Grid of Support Ways */}
+            <div>
+              <h4 style={{ fontSize: '1.05rem', color: 'var(--color-text-light)', marginBottom: '20px', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Ways to Support
+              </h4>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '16px' }}>
+                {[
+                  { icon: Heart, text: 'Sponsor a child’s therapy for a month' },
+                  { icon: BookOpen, text: 'Donate to our research and training fund' },
+                  { icon: HomeIcon, text: 'Provide accommodation or diet support' },
+                  { icon: Users, text: 'Offer volunteer service (medical or non-medical)' }
+                ].map((item, idx) => {
+                  const IconComp = item.icon;
+                  return (
+                    <div key={idx} style={{ 
+                      display: 'flex', 
+                      gap: '14px', 
+                      alignItems: 'center', 
+                      padding: '16px', 
+                      background: 'rgba(255, 255, 255, 0.02)', 
+                      borderRadius: '12px',
+                      border: '1px solid rgba(255,255,255,0.04)' 
+                    }}>
+                      <div style={{ 
+                        background: 'rgba(89, 116, 95, 0.1)', 
+                        color: 'var(--color-primary)', 
+                        borderRadius: '50%', 
+                        width: '32px', 
+                        height: '32px', 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        justifyContent: 'center',
+                        flexShrink: 0
+                      }}>
+                        <IconComp size={16} />
+                      </div>
+                      <span style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', fontWeight: '500' }}>
+                        {item.text}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+              
+              <button 
+                className="btn-primary" 
+                onClick={() => openBooking('Support & Foundation Inquiry')}
+                style={{ width: '100%', marginTop: '24px', padding: '12px 0', fontSize: '0.95rem' }}
+              >
+                Inquire to Contribute
+              </button>
+            </div>
+
+          </div>
+        </div>
       </section>
     </>
   );

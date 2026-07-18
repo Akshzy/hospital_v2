@@ -248,6 +248,7 @@ export default function BookingModal() {
                     <option value="Autism & Neurodevelopmental Support">Autism & Neurodevelopmental Support</option>
                     <option value="Palliative and Chronic Care">Palliative and Chronic Care</option>
                     <option value="Women’s Health & Pediatric Care">Women’s Health & Pediatric Care</option>
+                    <option value="Support & Foundation Inquiry">Support & Foundation Inquiry</option>
                   </select>
                 </div>
               </div>
