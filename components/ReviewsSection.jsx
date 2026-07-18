@@ -70,23 +70,23 @@ export default function ReviewsSection() {
 
       {/* Grid of Google Reviews */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
-        {googleReviews.map((review) => (
+        {googleReviews.map((review, index) => (
           <div 
             key={review.id} 
-            className="glass-panel" 
+            className="glass-panel google-review-card" 
             style={{ 
               padding: '24px', 
               border: '1px solid var(--glass-border)', 
               display: 'flex', 
               flexDirection: 'column', 
               justifyContent: 'space-between',
-              transition: 'all 0.3s ease'
+              animationDelay: `${index * 150}ms`
             }}
           >
             {/* Card Top: Stars and Google Logo Indicator */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <div style={{ display: 'flex', color: '#ffb300' }}>
-                {[...Array(review.stars)].map((_, i) => <Star key={i} size={15} fill="#ffb300" stroke="none" />)}
+              <div className="review-stars" style={{ display: 'flex', color: '#ffb300', gap: '3px' }}>
+                {[...Array(review.stars)].map((_, i) => <Star key={i} size={15} fill="#ffb300" stroke="none" style={{ transitionDelay: `${i * 30}ms` }} />)}
               </div>
               <span style={{ 
                 fontSize: '0.72rem', 

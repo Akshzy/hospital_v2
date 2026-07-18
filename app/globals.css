@@ -1236,3 +1236,33 @@ h1, h2, h3, h4 {
 .facility-img:hover {
   transform: scale(1.05);
 }
+
+/* ==========================================================================
+   Google Review Card Animations & Hover Effects
+   ========================================================================== */
+.google-review-card {
+  opacity: 0;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease,
+              box-shadow 0.4s ease,
+              background-color 0.4s ease !important;
+}
+
+.google-review-card:hover {
+  transform: translateY(-8px) scale(1.015);
+  border-color: rgba(89, 116, 95, 0.3) !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: 0 20px 48px rgba(89, 116, 95, 0.15) !important;
+}
+
+/* Star scaling stagger hover animation */
+.google-review-card:hover .review-stars svg {
+  transform: scale(1.22) rotate(8deg);
+  filter: drop-shadow(0 0 4px rgba(255, 179, 0, 0.4));
+}
+
+.google-review-card .review-stars svg {
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.35s ease;
+}
+
