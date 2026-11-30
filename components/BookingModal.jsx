@@ -11,20 +11,11 @@ export default function BookingModal() {
     email: '',
     phone: '',
     date: '',
-    department: 'General Ayurveda',
+    department: '',
     notes: ''
   });
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null); // 'success' | 'error' | null
-
-  // Pre-fill department/service when modal is opened from a specific card
-  useEffect(() => {
-    if (serviceName) {
-      setFormData(prev => ({ ...prev, department: serviceName }));
-    } else {
-      setFormData(prev => ({ ...prev, department: 'General Ayurveda' }));
-    }
-  }, [serviceName, isOpen]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -37,29 +28,23 @@ export default function BookingModal() {
     setStatus(null);
 
     try {
-      const response = await fetch('/api/appointments', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
+      const department = formData.department || serviceName || 'General Ayurveda';
+      const subject = `Consultation request: ${department}`;
+      const body = [
+        `Name: ${formData.name}`,
+        `Email: ${formData.email}`,
+        `Phone: ${formData.phone}`,
+        `Preferred date: ${formData.date}`,
+        `Specialty / therapy: ${department}`,
+        '',
+        'Notes:',
+        formData.notes || 'None provided'
+      ].join('\n');
 
-      const result = await response.json();
-
-      if (response.ok && result.success) {
-        setStatus('success');
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          date: '',
-          department: 'General Ayurveda',
-          notes: ''
-        });
-      } else {
-        throw new Error(result.error || 'Server error occurred.');
-      }
+      window.location.href = `mailto:info@sunethriayurveda.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setStatus('success');
     } catch (err) {
-      console.error('Booking submission error:', err);
+      console.error('Unable to prepare booking email:', err);
       setStatus('error');
     } finally {
       setLoading(false);
@@ -76,10 +61,13 @@ export default function BookingModal() {
   }, [closeBooking]);
 
   return (
-    <div className={`modal-overlay ${isOpen ? 'open' : ''}`} onClick={closeBooking}>
+    <div className={`modal-overlay ${isOpen ? 'open' : ''}`} onClick={closeBooking} role="presentation">
       <div 
         className="modal-content glass-panel" 
         onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="booking-title"
         style={{ border: '1px solid rgba(255,255,255,0.2)' }}
       >
         <div 
@@ -93,11 +81,12 @@ export default function BookingModal() {
             background: 'rgba(255, 255, 255, 0.03)'
           }}
         >
-          <h3 style={{ fontSize: '1.4rem', color: 'var(--color-text-light)' }}>
+          <h3 id="booking-title" style={{ fontSize: '1.4rem', color: 'var(--color-text-light)' }}>
             Schedule Consultation
           </h3>
           <button 
             onClick={closeBooking}
+            aria-label="Close booking form"
             style={{
               background: 'transparent',
               border: 'none',
@@ -115,9 +104,9 @@ export default function BookingModal() {
           {status === 'success' ? (
             <div style={{ textAlign: 'center', padding: '20px 0' }}>
               <CheckCircle2 size={64} style={{ color: 'var(--color-primary)', marginBottom: '16px' }} />
-              <h4 style={{ fontSize: '1.4rem', marginBottom: '8px' }}>Booking Request Received!</h4>
+              <h4 style={{ fontSize: '1.4rem', marginBottom: '8px' }}>Booking Email Prepared</h4>
               <p style={{ color: 'var(--color-text-muted)', fontSize: '0.95rem', marginBottom: '24px' }}>
-                Our health coordinators will review your details and email you within 24 hours to confirm your consultation time.
+                Your email app should now be open with the consultation details filled in. Review the message and send it to complete your request.
               </p>
               <button className="btn-primary" onClick={closeBooking}>Done</button>
             </div>
@@ -133,7 +122,7 @@ export default function BookingModal() {
                   fontSize: '0.9rem', 
                   marginBottom: '20px'
                 }}>
-                  Unable to connect to the booking server. Please check your connection and try again.
+                  We could not open your email app. Please email info@sunethriayurveda.org or call +91 99477 67386.
                 </div>
               )}
 
@@ -211,6 +200,7 @@ export default function BookingModal() {
                     type="date"
                     name="date"
                     required
+                  min={new Date().toISOString().split('T')[0]}
                     value={formData.date}
                     onChange={handleChange}
                     style={{
@@ -229,7 +219,7 @@ export default function BookingModal() {
                   <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: '6px' }}>Specialty / Therapy</label>
                   <select
                     name="department"
-                    value={formData.department}
+                    value={formData.department || serviceName || 'General Ayurveda'}
                     onChange={handleChange}
                     style={{
                       width: '100%',

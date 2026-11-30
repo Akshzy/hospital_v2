@@ -111,7 +111,7 @@ export default function ReviewsSection() {
               flex: '1',
               fontStyle: 'italic'
             }}>
-              "{review.text}"
+              &ldquo;{review.text}&rdquo;
             </p>
 
             {/* Card Footer: Name and Category */}

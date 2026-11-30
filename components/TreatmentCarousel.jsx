@@ -1,5 +1,6 @@
 "use client";
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { Calendar, ChevronLeft, ChevronRight, Clock, DollarSign, X } from 'lucide-react';
 import { treatments } from '@/lib/data';
 import { useBooking } from '@/context/BookingContext';
@@ -12,6 +13,23 @@ export default function TreatmentCarousel() {
   const scrollerRef = useRef(null);
   const activeIndexRef = useRef(0);
   const directionRef = useRef(1); // 1 = forward, -1 = backward
+
+  const scrollToIndex = useCallback((index) => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+
+    const items = scroller.querySelectorAll('.entry');
+    if (items.length > index) {
+      const targetCard = items[index];
+      const scrollerWidth = scroller.clientWidth;
+      const cardWidth = targetCard.offsetWidth;
+      const cardLeft = targetCard.offsetLeft;
+      const targetScrollLeft = cardLeft - (scrollerWidth / 2) + (cardWidth / 2);
+
+      scroller.scrollTo({ left: targetScrollLeft, behavior: 'smooth' });
+      setActiveIndex(index);
+    }
+  }, []);
 
   // Keep the ref updated with the active state index
   useEffect(() => {
@@ -75,30 +93,7 @@ export default function TreatmentCarousel() {
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [isInteracting]);
-
-  const scrollToIndex = (index) => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-
-    const items = scroller.querySelectorAll('.entry');
-    if (items.length > index) {
-      const targetCard = items[index];
-      
-      // Calculate target scroll position to center the card (prevents page vertical jumping)
-      const scrollerWidth = scroller.clientWidth;
-      const cardWidth = targetCard.offsetWidth;
-      const cardLeft = targetCard.offsetLeft;
-      const targetScrollLeft = cardLeft - (scrollerWidth / 2) + (cardWidth / 2);
-
-      scroller.scrollTo({
-        left: targetScrollLeft,
-        behavior: 'smooth'
-      });
-      
-      setActiveIndex(index);
-    }
-  };
+  }, [isInteracting, scrollToIndex]);
 
   return (
     <div className="scroller-container">
@@ -147,7 +142,7 @@ export default function TreatmentCarousel() {
           return (
             <div className={`entry ${positionClass}`} key={treatment.id}>
               <div className="treatment-card">
-                <img src={treatment.image} alt={treatment.title} />
+                <Image src={treatment.image} alt={treatment.title} width={600} height={400} sizes="(max-width: 768px) 85vw, 420px" />
                 <div className="subtitle">{treatment.subtitle}</div>
                 <h3>{treatment.title}</h3>
                 <p>{treatment.description}</p>
@@ -193,9 +188,11 @@ export default function TreatmentCarousel() {
             style={{ maxWidth: '600px', border: '1px solid var(--glass-border)' }}
           >
             <div style={{ position: 'relative' }}>
-              <img 
+              <Image
                 src={selectedTreatment.image} 
                 alt={selectedTreatment.title} 
+                width={600}
+                height={240}
                 style={{ width: '100%', height: '240px', objectFit: 'cover' }}
               />
               <button 

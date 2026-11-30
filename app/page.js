@@ -1,5 +1,6 @@
 "use client";
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useBooking } from '@/context/BookingContext';
 import DepartmentsSection from '@/components/DepartmentsSection';
@@ -63,10 +64,10 @@ export default function Home() {
       <section className="about-grid">
         <div className="about-image-collage">
           <div className="about-collage-img primary">
-            <img src="/images/sunethri_building.jpg" alt="Sunethri Ayurvedashram Building" />
+            <Image src="/images/sunethri_building.jpg" alt="Sunethri Ayurvedashram Building" width={700} height={700} sizes="(max-width: 768px) 100vw, 50vw" />
           </div>
           <div className="about-collage-img secondary">
-            <img src="/images/sunethri_building_wide.jpg" alt="Ayurvedic Ashram Sanctuary Wide View" />
+            <Image src="/images/sunethri_building_wide.jpg" alt="Ayurvedic Ashram Sanctuary Wide View" width={700} height={450} sizes="(max-width: 768px) 80vw, 35vw" />
           </div>
         </div>
         <div className="about-content">

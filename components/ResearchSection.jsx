@@ -93,7 +93,7 @@ export default function ResearchSection() {
         <div className="research-feed">
           {filteredPapers.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '40px', background: 'rgba(0,0,0,0.02)', borderRadius: '16px', border: '1px solid var(--glass-border)' }}>
-              <p style={{ color: 'var(--color-text-muted)' }}>No clinical projects found matching "{searchQuery}"</p>
+              <p style={{ color: 'var(--color-text-muted)' }}>No clinical projects found matching &ldquo;{searchQuery}&rdquo;</p>
             </div>
           ) : (
             filteredPapers.map((paper) => (

@@ -1236,6 +1236,45 @@ h1, h2, h3, h4 {
   transform: translateX(4px);
 }
 
+.research-filter,
+.text-button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.research-filter {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.research-filter:hover,
+.research-filter.active {
+  color: var(--color-primary);
+  background: rgba(89, 116, 95, 0.08);
+  border-color: rgba(89, 116, 95, 0.15);
+}
+
+.text-button {
+  padding: 4px 0;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.text-button:hover {
+  color: var(--color-text-light);
+}
+
+.research-filter:focus-visible,
+.text-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 @media (max-width: 900px) {
   .research-layout {
     flex-direction: column;

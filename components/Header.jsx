@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useBooking } from '@/context/BookingContext';
 import { Menu, X, Phone, MapPin } from 'lucide-react';
@@ -53,7 +54,7 @@ export default function Header() {
     <>
       <header className="header">
         <Link href="/" className="logo" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <img src="/images/sunethri_logo.png" alt="Sunethri Logo" style={{ height: '42px', width: 'auto' }} />
+          <Image src="/images/sunethri_logo.png" alt="Sunethri Logo" width={42} height={42} priority />
           <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
             <span style={{ fontSize: '1.25rem', fontWeight: '800', color: 'var(--color-text-light)', letterSpacing: '-0.02em' }}>Sunethri</span>
             <span style={{ fontSize: '0.75rem', fontWeight: '600', color: 'var(--color-primary)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Ayurveda</span>
@@ -115,7 +116,7 @@ export default function Header() {
         <div className="mobile-nav-content glass-panel" onClick={(e) => e.stopPropagation()}>
           <div className="mobile-nav-header">
             <Link href="/" className="logo" onClick={handleMobileNavClick} style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <img src="/images/sunethri_logo.png" alt="Sunethri Logo" style={{ height: '36px', width: 'auto' }} />
+              <Image src="/images/sunethri_logo.png" alt="Sunethri Logo" width={36} height={36} />
               <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
                 <span style={{ fontSize: '1.15rem', fontWeight: '800', color: 'var(--color-text-light)', letterSpacing: '-0.02em' }}>Sunethri</span>
                 <span style={{ fontSize: '0.7rem', fontWeight: '600', color: 'var(--color-primary)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Ayurveda</span>

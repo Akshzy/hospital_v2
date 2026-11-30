@@ -1,5 +1,6 @@
 "use client";
 import React from 'react';
+import Image from 'next/image';
 import { useBooking } from '@/context/BookingContext';
 import { Activity, Leaf, Compass, Users } from 'lucide-react';
 
@@ -137,16 +138,18 @@ export default function InpatientInfoPage() {
             {/* Facility 1: Playground */}
             <div className="glass-panel" style={{ overflow: 'hidden', padding: 0, border: '1px solid var(--glass-border)', display: 'flex', flexDirection: 'column' }}>
               <div style={{ position: 'relative', height: '240px', overflow: 'hidden' }}>
-                <img 
+                <Image
                   src="/images/children_playground.jpg" 
                   alt="Children Play Park" 
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  style={{ objectFit: 'cover', transition: 'transform 0.5s ease' }}
                   className="facility-img"
                 />
               </div>
               <div style={{ padding: '20px' }}>
                 <h4 style={{ fontSize: '1.1rem', color: 'var(--color-text-light)', marginBottom: '6px', fontWeight: '600' }}>
-                  Children's Play Park
+                  Children&apos;s Play Park
                 </h4>
                 <p style={{ fontSize: '0.85rem', color: 'var(--color-primary)', fontWeight: '600', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Outdoor Recreation (Under 12)
@@ -160,10 +163,12 @@ export default function InpatientInfoPage() {
             {/* Facility 2: Indoor Library & Play Area */}
             <div className="glass-panel" style={{ overflow: 'hidden', padding: 0, border: '1px solid var(--glass-border)', display: 'flex', flexDirection: 'column' }}>
               <div style={{ position: 'relative', height: '240px', overflow: 'hidden' }}>
-                <img 
+                <Image
                   src="/images/play_area_library.jpg" 
                   alt="Indoor Play Area and Library" 
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  style={{ objectFit: 'cover', transition: 'transform 0.5s ease' }}
                   className="facility-img"
                 />
               </div>
